@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Added a separate question-mark help button beside Export JSON, with purpose, two common uses, full-export scope and download/privacy limits. The read-only native dialog supports keyboard closing/focus return without starting an export. This is partial 3C coverage; other controls remain planned.
+
 - Added All/Open/Unassigned/Completed quick filters to Work Orders in the app and demo, with stable workspace totals, selected-view feedback and empty-result recovery. Selection is temporary and exports retain all records.
 - Maintenance guidance now distinguishes filtered-out examples from deleted records and provides Show example recovery.
 

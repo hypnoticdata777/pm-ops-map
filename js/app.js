@@ -1,4 +1,5 @@
 // @ts-nocheck — TODO(types): not converted to checked JSDoc yet. Delete this line and fix what `npm run typecheck` reports.
+import { initControlHelp } from './controlHelp.js';
 import { setWorkOrderFilter } from './workOrderFilters.js';
 import { DEMO_REPLACED_EVENT } from './storage.js';
 import { initDemoTour, demoTourViewChanged, resetDemoTour, showDemoChoices } from './demoTour.js';
@@ -149,6 +150,7 @@ function switchView(view, tabEl) {
 // ── App init ──────────────────────────────────────────────────────────────────
 function initApp() {
   initGlossary();
+  initControlHelp();
   initBackupReminder(exportJSON);
   // Order matters:
   // 1. Load team/work order/audit/task state from localStorage.

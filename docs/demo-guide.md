@@ -55,3 +55,9 @@ Completion history is browser-local and excluded from JSON exports, clipboard st
 ## Browser evidence
 
 The operator reported that maintenance worked well on iPhone before these orientation refinements. Device/OS and the exact deployed revision were not independently recorded. That observation supports the existing tour's usability, not every browser or recovery path. The compact disclosure and new header still need a fresh physical iPhone check after deployment; Chromium phone-width checks do not establish Safari compatibility.
+
+## Export JSON question-mark help
+
+The ? beside Export JSON opens a read-only explanation in the demo and real app. It explains independent backup/transfer uses and that filtered-out records are included. Escape or Close returns focus to the help control; opening help does not download anything. Only this control is covered in the first 3C slice. Remaining toolbar help and the iPhone filter validation are still pending.
+
+[Phone-width Export JSON help](screenshots/15-export-json-help.png). Captured in Chromium; physical iPhone Safari validation remains pending.

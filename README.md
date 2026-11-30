@@ -102,6 +102,12 @@ Or with Node: `npm install && npm start`
 
 ---
 
+## Export JSON help
+
+Tap the **?** beside **Export JSON** for a short explanation and two common uses: keeping an independent copy and moving a workspace to another browser. Help describes the complete export, including records hidden by filters, and reminds you to find/check the downloaded file and protect unencrypted tenant data. Opening help does not start an export.
+
+This is the first slice of contextual control help (3C); other toolbar explanations remain planned. The 3B iPhone filter check is still pending.
+
 ## Work-order quick filters
 
 In **Work Orders**, tap **All**, **Open**, **Unassigned**, or **Completed** to narrow the board. The selected button and “Showing” message identify the current view; **Show all work orders** restores every record when a filter has no matches. These controls work in the real app and demo.
@@ -462,6 +468,8 @@ pm-ops-map/
 │   ├── state.js            Shared mutable state, constants, and setters
 │   ├── demoScenarios.js    Demo goal catalogue and future scenario definitions
 │   ├── maintenanceDemo.js Read-only maintenance tour state checks and targets
+│   ├── controlHelp.js      Shared read-only native control-help dialog
+│   ├── controlHelpData.js  Practical explanations/examples (Export JSON first)
 │   ├── workOrderFilters.js Temporary work-order filter state, excluded from storage/export/sync
 │   ├── demoLayout.js       Native demo disclosure and measured sticky-banner clearance
 │   ├── demoTour.js         Chooser and shared guidance/navigation lifecycle

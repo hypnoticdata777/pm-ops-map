@@ -1,0 +1,43 @@
+import fs from 'node:fs';
+import { beforeEach, afterEach, test, expect, vi } from 'vitest';
+import { initControlHelp, openControlHelp, closeControlHelp } from '../controlHelp.js';
+import * as data from '../controlHelpData.js';
+const html=fs.readFileSync('index.html','utf8');let dialog,button;
+beforeEach(()=>{
+ document.body.innerHTML=html.match(/<body[^>]*>([\s\S]*)<\/body>/)[1];document.body.style.overflow='';
+ dialog=document.getElementById('control-help-dialog');button=document.getElementById('export-json-help');
+ dialog.showModal=vi.fn(()=>dialog.setAttribute('open',''));
+ dialog.close=vi.fn(()=>{dialog.removeAttribute('open');dialog.dispatchEvent(new Event('close'));});
+ initControlHelp();
+});
+afterEach(()=>{closeControlHelp();vi.restoreAllMocks();});
+test('one scoped help entry describes the whole export and does not promise a saved backup',()=>{
+ expect(data.CONTROL_HELP_ENTRIES).toHaveLength(1);const entry=data.getControlHelp('export-json');
+ expect(entry.examples).toHaveLength(2);expect(entry.description).toContain('filtered');expect(entry.note).toContain('cannot confirm');expect(entry.note).toContain('unencrypted');
+ expect(data.getControlHelp('unknown')).toBeUndefined();
+});
+test('help is a sibling control and opening does not call export or write storage',()=>{
+ const exportFn=vi.fn();window.exportJSON=exportFn;const store=vi.spyOn(Storage.prototype,'setItem');
+ button.focus();button.click();expect(dialog.open).toBe(true);expect(exportFn).not.toHaveBeenCalled();expect(store).not.toHaveBeenCalled();
+ expect(button.closest('button[onclick],label')).toBeNull();expect(dialog.querySelectorAll('li')).toHaveLength(2);
+ expect(document.activeElement.id).toBe('control-help-close');expect(document.body.style.overflow).toBe('hidden');
+ document.getElementById('control-help-close').click();expect(document.activeElement).toBe(button);expect(document.body.style.overflow).toBe('');
+});
+test('initialization is idempotent and unknown IDs do nothing',()=>{
+ initControlHelp();initControlHelp();openControlHelp('unknown',button);expect(dialog.showModal).not.toHaveBeenCalled();
+ button.click();expect(dialog.showModal).toHaveBeenCalledTimes(1);expect(dialog.querySelectorAll('li')).toHaveLength(2);
+});
+test('catalogue text is rendered as text, not markup',()=>{
+ vi.spyOn(data,'getControlHelp').mockReturnValue({id:'export-json',title:'<img src=x onerror=alert(1)>',description:'<b>test</b>',examples:['<script>bad()</script>'],note:'<a href=x>note</a>'});
+ button.click();expect(dialog.querySelector('img,script,a')).toBeNull();expect(dialog.textContent).toContain('<img');
+});
+test('close restores a replacement opener after toolbar redraw',()=>{
+ button.click();button.remove();const replacement=document.createElement('button');replacement.dataset.controlHelp='export-json';document.body.append(replacement);
+ closeControlHelp();expect(document.activeElement).toBe(replacement);
+});
+test('workspace shortcuts stay out of help and another modal is not stacked',()=>{
+ document.getElementById('onboarding-modal').classList.add('visible');button.click();expect(dialog.open).toBe(false);
+ document.getElementById('onboarding-modal').classList.remove('visible');button.click();const globalKey=vi.fn();document.addEventListener('keydown',globalKey);
+ document.getElementById('control-help-close').dispatchEvent(new KeyboardEvent('keydown',{key:'z',ctrlKey:true,bubbles:true}));
+ expect(globalKey).not.toHaveBeenCalled();document.removeEventListener('keydown',globalKey);
+});

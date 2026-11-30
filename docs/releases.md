@@ -106,3 +106,7 @@ Verify the compact DEMO summary starts collapsed, opens via touch/keyboard and r
 ### Work-order filter verification
 
 Check all four filters, workspace-wide counts, selected/keyboard focus, empty recovery and live assignment/status updates. Verify filters do not change exports or persist after reload. In the extracted application, filter away the maintenance example, use Show example to reveal it, then complete the existing saved-state journey. Verify normal-workspace data is preserved. No public release is created by implementing filters.
+
+### Export JSON help check
+
+In the extracted app, open the question mark, confirm full-export guidance, then close it and verify no download occurred. Keep the normal export/import recovery journey intact. Only Export JSON help is implemented; no other toolbar help coverage or public release is implied.

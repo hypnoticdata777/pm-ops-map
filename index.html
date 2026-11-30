@@ -197,7 +197,10 @@
     <div class="stat-card danger"><div class="stat-label">&#9888; Unowned</div><div class="stat-value" id="stat-unowned">0</div></div>
     <div class="stat-card"><div class="stat-label">Departments</div><div class="stat-value" id="stat-departments">0</div></div>
     <div class="stats-actions">
-      <button class="btn btn-export" onclick="exportJSON()" title="Export config as JSON to share or back up">&#8595; Export JSON</button>
+      <span class="control-help-pair">
+        <button class="btn btn-export" onclick="exportJSON()" title="Export config as JSON to share or back up">&#8595; Export JSON</button>
+        <button type="button" class="control-help-button" id="export-json-help" data-control-help="export-json" aria-label="JSON export help" aria-haspopup="dialog" aria-controls="control-help-dialog">?</button>
+      </span>
       <button class="btn btn-export" onclick="exportCSV()" title="Export task list as CSV for spreadsheets">&#8595; Export CSV</button>
       <button class="btn btn-export" onclick="exportPropertiesCSV()" title="Export properties as CSV for spreadsheets">&#8595; Properties CSV</button>
       <button class="btn btn-export" onclick="exportTenantsCSV()" title="Export tenants as CSV for spreadsheets">&#8595; Tenants CSV</button>
@@ -586,6 +589,14 @@
 <div id="save-toast" class="save-toast"></div>
 <!-- Must stay type="module": GitHub Pages serves source files directly, and
      js/app.js uses browser-native ES module imports. -->
+<dialog id="control-help-dialog" class="control-help-dialog" aria-labelledby="control-help-title" aria-describedby="control-help-description control-help-note">
+  <div class="control-help-header"><h2 id="control-help-title">Control help</h2><button type="button" class="btn btn-secondary" id="control-help-close" autofocus>Close</button></div>
+  <p id="control-help-description"></p>
+  <h3>Common uses</h3>
+  <ul id="control-help-examples"></ul>
+  <p id="control-help-note" class="control-help-note"></p>
+</dialog>
+
 <dialog id="glossary-dialog" class="glossary-dialog" aria-labelledby="glossary-title" aria-describedby="glossary-description">
   <div class="glossary-header"><h2 id="glossary-title">Terms &amp; Help</h2><button type="button" class="btn btn-secondary" id="glossary-close">Close</button></div>
   <p id="glossary-description">Plain-language definitions for PM Ops Map. These explain app behavior, not legal requirements.</p>

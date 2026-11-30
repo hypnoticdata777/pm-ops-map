@@ -81,6 +81,12 @@ test('JSON export and import recover the saved operating data after a reset',asy
   const dept=page.locator('.department[data-id="leasing"]');await dept.locator('.department-header').click();
   await dept.locator('.task-item').first().locator('.status-pill').click();
   const changed=await dept.locator('.task-item').first().locator('.status-pill').textContent();
+  let helpDownloads=0;const recordHelpDownload=()=>helpDownloads++;
+  page.on('download',recordHelpDownload);
+  await page.getByRole('button',{name:'JSON export help',exact:true}).click();
+  await expect(page.locator('#control-help-dialog')).toContainText('even when the board is filtered');
+  await page.locator('#control-help-dialog').getByRole('button',{name:'Close',exact:true}).click();
+  expect(helpDownloads).toBe(0);page.removeListener('download',recordHelpDownload);
   const downloadPromise=page.waitForEvent('download');
   await page.locator('.stats-actions').getByRole('button',{name:/Export JSON/}).click();
   const file=testInfo.outputPath('workspace.json');await (await downloadPromise).saveAs(file);

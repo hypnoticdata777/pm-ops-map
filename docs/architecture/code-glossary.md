@@ -400,3 +400,7 @@ The shared controller now runs maintenance with read-only adapters in maintenanc
 - `views/workorders.js`: filter buttons, active/empty views, live counts and keyboard focus restoration; exposes workOrderActions to the existing registry.
 - `app.js`: registers those actions and selects All before explicit tour navigation to Work Orders.
 - `maintenanceDemo.js` / `demoTour.js`: distinguish filtered-out data from missing records and offer explicit Show example recovery. State-based completion rules remain unchanged.
+
+## Practical control help (partial 3C)
+
+controlHelpData.js owns a known-ID catalogue of purpose, examples and limits; only export-json exists in this slice. controlHelp.js safely fills one native dialog, installs a delegated trigger once, handles close/focus and suppresses workspace shortcuts. It imports no export/persistence functions. The question mark is a sibling of the actual action. Glossary definitions remain separate and unchanged.

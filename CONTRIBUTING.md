@@ -270,3 +270,7 @@ Use the native details/summary in index.html. demoLayout.js measures the actual 
 ### Work-order filters
 
 Keep count/filter rules pure in domain/workOrders.js and transient selection outside portable data. Unassigned means open plus the existing UNASSIGNED sentinel. Filter controls use workOrderActions and the shared action registry. Preserve keyboard focus across redraws and distinguish hidden tour targets from missing data. Explicit tour handoffs select All; ordinary renders do not. Update only the expected work-order DOM portions of characterization baselines for intentional UI changes; confirm model/storage outputs remain unchanged.
+
+### Practical control help
+
+Keep explanations/examples in controlHelpData.js and read-only dialog behavior in controlHelp.js. Use known IDs and textContent; do not couple help to business actions or persist help usage. Place triggers beside actions, never inside export buttons or import labels. Test that opening/closing help triggers no export, confirmation, permission or storage mutation. Current dialog content has one interactive Close control; retain keyboard containment and focus fallback when extending it. Only Export JSON is covered in the initial 3C slice.
