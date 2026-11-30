@@ -32,3 +32,7 @@ Refinement 3A adds a stronger application header, a collapsed native DEMO disclo
 ## Work-order quick filters (3B)
 
 3A is merged in PR #103. 3B adds source/production coverage for all four views, workspace-wide counts, keyboard focus, live edits/deletion, reload, export/import and tour recovery. Physical iPhone validation of this new filter revision remains pending after deployment; prior maintenance feedback is not evidence for these new controls.
+
+## Export JSON help (partial 3C)
+
+Automated checks cover touch-sized layout, keyboard containment/Escape/focus return, short landscape and negative download/confirmation/storage assertions. Physical iPhone testing of the new help is pending. The operator explicitly has not yet tested 3B filters on iPhone; this help slice does not satisfy that check or the combined 3D gate.

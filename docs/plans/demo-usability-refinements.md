@@ -11,8 +11,8 @@ This is the guided-demo delivery workstream, separate from the architecture phas
 | Refinement | Scope | State |
 |---|---|---|
 | 3A | Stronger application identity and compact sticky DEMO disclosure | Merged in PR #103; fresh physical-device evidence not recorded |
-| 3B | All/Open/Unassigned/Completed work-order filters in real app and demo | Implemented on a review branch; tests/review and fresh device check required |
-| 3C | Tap/keyboard question-mark help with purpose and examples | Planned; separate implementation |
+| 3B | All/Open/Unassigned/Completed work-order filters in real app and demo | Merged in PR #104; operator has not yet tested filters on iPhone |
+| 3C | Tap/keyboard question-mark help with purpose and examples | Partial: Export JSON help implemented on review branch; remaining controls planned |
 | 3D | Combined regression and fresh iPhone validation of refinements | Pending 3A–3C |
 | 4 | Operation overview, ownership, workload, operational-gap scenarios | Resume after 3D passes |
 | 5 | Cross-scenario documentation, browser and delivery review | After phase 4; publication is a separate deliberate action |
@@ -56,4 +56,10 @@ Phase 4 proceeds through operation overview, ownership, workload and gap scenari
 
 `maintenanceDemo.js` checks whether its existing example is hidden by the current filter. The tour offers Show example instead of a deletion/reset warning. Explicit tour navigation uses the normal app adapter to select All before rendering. Ordinary edits/refreshes retain the selected filter. Imports recompute results; reload/restoration reload starts at All. Exports/sync keep the full data model.
 
-Tradeoffs: one filter at a time, no property/priority combination in this phase, empty status columns retained, and no saved filter after reload. These keep the view understandable without expanding schema or backend scope. 3C practical help remains next; 3D validates the complete refinement loop before phase 4.
+Tradeoffs: one filter at a time, no property/priority combination in this phase, empty status columns retained, and no saved filter after reload. These keep the view understandable without expanding schema or backend scope. The first 3C slice adds Export JSON help; remaining control help is pending. 3D validates the complete refinement loop before phase 4.
+
+## 3C first slice: Export JSON help
+
+Only the Export JSON question mark is implemented here. A sibling button opens one native read-only dialog using controlHelp.js and a known-ID catalogue in controlHelpData.js. The explanation includes two common uses, full-workspace scope despite filtering, and download/privacy limits. It renders text safely, supports Escape/Close and keyboard focus return, and never calls the exporter or requests permissions.
+
+No new storage keys, packages, backend, export schema or confirmation changes. Remaining import/CSV/handbook/clipboard/sync/audit/backups/alerts/reset help is planned, not implemented. This partial slice does not complete 3C or the 3D gate. The operator explicitly reported that 3B filters have not yet been tested on iPhone; keep that device check outstanding.
