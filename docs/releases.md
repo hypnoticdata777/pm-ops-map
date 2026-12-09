@@ -109,4 +109,8 @@ Check all four filters, workspace-wide counts, selected/keyboard focus, empty re
 
 ### Export JSON help check
 
-In the extracted app, open the question mark, confirm full-export guidance, then close it and verify no download occurred. Keep the normal export/import recovery journey intact. Only Export JSON help is implemented; no other toolbar help coverage or public release is implied.
+In the extracted app, open the question mark, confirm full-export guidance, then close it and verify no download occurred. Keep the normal export/import recovery journey intact. Export JSON and Import JSON help are implemented; remaining toolbar help is planned and no public release is implied.
+
+### Import JSON help check
+
+In the extracted app, open Import JSON help and verify the review/replacement guidance; closing must not open a file picker. Continue the normal export/import recovery journey and confirm it still works. User-reported iPhone header/disclosure/filter/Export-help checks are recorded in browser-support.md; new Import help and full recovery require their own device check.

@@ -1,5 +1,7 @@
 # Screenshot provenance
 
+- `16-import-json-help.png`: next partial refinement 3C slice, branch `feat/import-json-help`, based on `e959c43`, captured 2026-12-08 at 390 × 844 in Chromium. Shows read-only Import JSON help in demo mode. Not a physical iPhone capture; the earlier user-reported device check predates this change.
+
 - `15-export-json-help.png`: first refinement 3C slice, branch `feat/export-json-help`, based on `21abcdd`, captured 2026-11-29 at 390 × 844 in Chromium. Shows the read-only Export JSON help dialog in demo mode. This is not physical iPhone Safari validation.
 
 - `13-work-order-filters.png` and `14-work-order-filter-empty.png`: refinement 3B, branch `feat/work-order-quick-filters`, based on `fff1507`, captured 2026-11-27 at 390 × 844 in Chromium. Show selected Unassigned view and recovery after a saved assignment removes the match. Not physical iPhone captures. Earlier 10–12 captures document 3A orientation before quick filters.

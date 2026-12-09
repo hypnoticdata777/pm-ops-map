@@ -27,12 +27,16 @@ Desktop local builds must retain their assets beside `index.html`. Export before
 
 Foundation PR #101 and maintenance PR #102 are merged. The operator reported successful maintenance use on iPhone and requested a clearer header and smaller demo strip. Exact device/OS and the tested deployed revision were not independently recorded; this is scoped user feedback, not general Safari certification.
 
-Refinement 3A adds a stronger application header, a collapsed native DEMO disclosure and live sticky-banner clearance. Source/production browser checks cover portrait and short landscape, keyboard toggling, reset/return actions and tour-target visibility. Fresh physical iPhone validation of this revision remains pending after deployment. The later 3B–3D refinements and phase 4 scenarios are not implied by this evidence.
+Refinement 3A adds a stronger application header, a collapsed native DEMO disclosure and live sticky-banner clearance. Source/production browser checks cover portrait and short landscape, keyboard toggling, reset/return actions and tour-target visibility. The operator subsequently reported successful iPhone use of the header and DEMO disclosure; see the dated report below. The later 3B–3D refinements and phase 4 scenarios are not implied by this evidence.
 
 ## Work-order quick filters (3B)
 
-3A is merged in PR #103. 3B adds source/production coverage for all four views, workspace-wide counts, keyboard focus, live edits/deletion, reload, export/import and tour recovery. Physical iPhone validation of this new filter revision remains pending after deployment; prior maintenance feedback is not evidence for these new controls.
+3A is merged in PR #103. 3B adds source/production coverage for all four views, workspace-wide counts, keyboard focus, live edits/deletion, reload, export/import and tour recovery. The operator subsequently reported successful iPhone filter use and supplied screenshots; see the dated report below.
 
-## Export JSON help (partial 3C)
+## JSON control help (partial 3C)
 
-Automated checks cover touch-sized layout, keyboard containment/Escape/focus return, short landscape and negative download/confirmation/storage assertions. Physical iPhone testing of the new help is pending. The operator explicitly has not yet tested 3B filters on iPhone; this help slice does not satisfy that check or the combined 3D gate.
+Automated checks cover touch-sized layout, keyboard containment/Escape/focus return, short landscape and negative download/confirmation/storage assertions. Import JSON help additionally checks that no file picker opens, that canceling the existing review preserves storage, and that confirming an actual exported file still works. The dated report below covers Export JSON help only; new Import JSON help and the combined 3D gate remain pending on a physical device.
+
+## User-reported iPhone check — 2026-12-08
+
+On 2026-12-08, the operator reported that the hosted app header, DEMO disclosure, work-order filters and Export JSON question mark worked well on a physical iPhone, with filter screenshots supplied. Device/iOS version and exact deployed commit were not recorded. This is scoped user-reported evidence; Import JSON help, import/export recovery and the complete 3D walkthrough remain unverified on that device.

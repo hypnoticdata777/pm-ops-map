@@ -54,10 +54,20 @@ Completion history is browser-local and excluded from JSON exports, clipboard st
 
 ## Browser evidence
 
-The operator reported that maintenance worked well on iPhone before these orientation refinements. Device/OS and the exact deployed revision were not independently recorded. That observation supports the existing tour's usability, not every browser or recovery path. The compact disclosure and new header still need a fresh physical iPhone check after deployment; Chromium phone-width checks do not establish Safari compatibility.
+The operator reported that maintenance worked well on iPhone before these orientation refinements. Device/OS and the exact deployed revision were not independently recorded. That observation supports the existing tour's usability, not every browser or recovery path. The operator subsequently reported successful iPhone header/disclosure checks; see the dated report below. Chromium phone-width checks do not establish Safari compatibility.
 
 ## Export JSON question-mark help
 
-The ? beside Export JSON opens a read-only explanation in the demo and real app. It explains independent backup/transfer uses and that filtered-out records are included. Escape or Close returns focus to the help control; opening help does not download anything. Only this control is covered in the first 3C slice. Remaining toolbar help and the iPhone filter validation are still pending.
+The ? beside Export JSON opens a read-only explanation in the demo and real app. It explains independent backup/transfer uses and that filtered-out records are included. Escape or Close returns focus to the help control; opening help does not download anything. Export JSON help merged in PR #105. Remaining toolbar help and the combined walkthrough are still pending.
 
-[Phone-width Export JSON help](screenshots/15-export-json-help.png). Captured in Chromium; physical iPhone Safari validation remains pending.
+[Phone-width Export JSON help](screenshots/15-export-json-help.png). Captured in Chromium; physical iPhone Safari validation of that exact captured revision was not recorded.
+
+## Import JSON question-mark help
+
+The ? beside Import JSON explains restoring a backup or moving a workspace from another browser/device. It describes the review before confirmation and warns that included data replaces current data. Export a separate copy first if you want to retain your current workspace. Reading help does not open the file picker or import anything; close it, then use the existing Import JSON control to select a PM Ops Map export. This remains partial 3C coverage.
+
+[Phone-width Import JSON help](screenshots/16-import-json-help.png), captured in Chromium.
+
+## User-reported iPhone check — 2026-12-08
+
+On 2026-12-08, the operator reported that the hosted app header, DEMO disclosure, work-order filters and Export JSON question mark worked well on a physical iPhone, with filter screenshots supplied. Device/iOS version and exact deployed commit were not recorded. This is scoped user-reported evidence; Import JSON help, import/export recovery and the complete 3D walkthrough remain unverified on that device.

@@ -209,10 +209,13 @@
       <button class="btn btn-export" onclick="downloadOperationsHandbook()" title="Download a Markdown SOP starter handbook from the current map">&#8595; Handbook .md</button>
       <button class="btn btn-export" onclick="downloadOperationsHandbookHTML()" title="Download a self-contained HTML version of the handbook">&#8595; Handbook .html</button>
       <button class="btn btn-export" onclick="printOperationsHandbook()" title="Open a print-friendly handbook view">Print Handbook</button>
-      <label class="btn btn-import" title="Import a previously exported JSON config">
-        &#8593; Import JSON
-        <input type="file" id="import-file-input" accept=".json" style="display:none" onchange="importJSON(this)">
-      </label>
+      <span class="control-help-pair">
+        <label class="btn btn-import" title="Import a previously exported JSON config">
+          &#8593; Import JSON
+          <input type="file" id="import-file-input" accept=".json" style="display:none" onchange="importJSON(this)">
+        </label>
+        <button type="button" class="control-help-button" id="import-json-help" data-control-help="import-json" aria-label="JSON import help" aria-haspopup="dialog" aria-controls="control-help-dialog">?</button>
+      </span>
       <button class="btn btn-export" onclick="copyStateToClipboard()" title="Copy full state to clipboard to paste on another device">&#128203; Copy State</button>
       <button class="btn btn-export" onclick="pasteStateFromClipboard()" title="Paste a state copied from another device">&#128241; Paste State</button>
       <button class="btn btn-secondary" id="sync-status-pill" onclick="openSyncModal()" title="Beta: share this workspace with a small, trusted team through a server you run">&#8635; Team Sync <small>beta</small></button>

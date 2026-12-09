@@ -4,9 +4,10 @@ let dialog=null;
 /** @type {HTMLElement | null} */
 let opener=null;
 let previousOverflow='';
+let activeHelpId='';
 let unbind=()=>{};
 
-/** Read-only help: opening never calls an export, requests permission or persists data.
+/** Read-only help: opening never starts an import or export, requests permission or persists data.
  * @param {string} id @param {HTMLElement | null} [trigger]
  */
 export function openControlHelp(id,trigger=null) {
@@ -20,6 +21,7 @@ export function openControlHelp(id,trigger=null) {
   title.textContent=entry.title;description.textContent=entry.description;note.textContent=entry.note;
   examples.replaceChildren();
   for(const example of entry.examples){const item=document.createElement('li');item.textContent=example;examples.append(item);}
+  activeHelpId=entry.id;
   opener=trigger||(document.activeElement instanceof HTMLElement?document.activeElement:null);
   previousOverflow=document.body.style.overflow;
   dialog.showModal();document.body.style.overflow='hidden';
@@ -37,9 +39,9 @@ export function initControlHelp() {
   const closeButton=document.getElementById('control-help-close');
   const onClose=()=>{
     document.body.style.overflow=previousOverflow;
-    const fallback=document.querySelector('button[data-control-help="export-json"]');
+    const fallback=Array.from(document.querySelectorAll('button[data-control-help]')).find(button=>button instanceof HTMLElement&&button.dataset.controlHelp===activeHelpId);
     (opener?.isConnected?opener:fallback instanceof HTMLElement?fallback:null)?.focus({preventScroll:true});
-    opener=null;
+    opener=null;activeHelpId='';
   };
   /** @param {KeyboardEvent} event */
   const onKey=event=>{
