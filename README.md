@@ -102,11 +102,13 @@ Or with Node: `npm install && npm start`
 
 ---
 
-## Export JSON help
+## JSON export and import help
 
 Tap the **?** beside **Export JSON** for a short explanation and two common uses: keeping an independent copy and moving a workspace to another browser. Help describes the complete export, including records hidden by filters, and reminds you to find/check the downloaded file and protect unencrypted tenant data. Opening help does not start an export.
 
-This is the first slice of contextual control help (3C); other toolbar explanations remain planned. The 3B iPhone filter check is still pending.
+Tap the **?** beside **Import JSON** to learn about restoring or moving a workspace, the review before confirmation, and which data importing replaces. Reading help does not open the file picker or change data. Export a separate copy first if you want to keep your current workspace.
+
+These are partial contextual-help coverage (3C); other toolbar explanations remain planned. The operator reports successful iPhone checks of the header, demo disclosure, filters and Export JSON help. Import JSON help and full recovery still need device testing.
 
 ## Work-order quick filters
 
@@ -592,7 +594,7 @@ CI runs three jobs on every push and pull request: the app (`npm ci` → `npm ru
 
 The recorded automation evidence is Playwright Chromium on Linux, including phone-width and landscape layouts, Pages-style hosting, and desktop `file://` builds. The glossary uses native modal dialogs and modern JavaScript/CSS; the previous Chrome 80 / Firefox 74 / Safari 13.1 / Edge 80 minimums are not a verified support policy.
 
-Firefox, WebKit, and physical iPhone Safari validation remain outstanding. Use a current browser and consult [browser validation status](docs/browser-support.md) for evidence and limitations. Phone-width emulation is not a physical iPhone test.
+Firefox, WebKit, and comprehensive physical iPhone Safari validation remain outstanding; scoped user-reported iPhone checks are recorded separately. Use a current browser and consult [browser validation status](docs/browser-support.md) for evidence and limitations. Phone-width emulation is not a physical iPhone test.
 
 ---
 

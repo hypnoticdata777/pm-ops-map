@@ -91,6 +91,12 @@ test('JSON export and import recover the saved operating data after a reset',asy
   await page.locator('.stats-actions').getByRole('button',{name:/Export JSON/}).click();
   const file=testInfo.outputPath('workspace.json');await (await downloadPromise).saveAs(file);
   await page.evaluate(()=>{localStorage.removeItem('pm-ops-data-v1');});await page.reload();
+  let helpPickers=0;const recordHelpPicker=()=>helpPickers++;
+  page.on('filechooser',recordHelpPicker);
+  await page.getByRole('button',{name:'JSON import help',exact:true}).click();
+  await expect(page.locator('#control-help-dialog')).toContainText('replaces included');
+  await page.locator('#control-help-dialog').getByRole('button',{name:'Close',exact:true}).click();
+  expect(helpPickers).toBe(0);page.removeListener('filechooser',recordHelpPicker);
   await page.setInputFiles('#import-file-input',file);
   await page.locator('#import-confirm-btn').click();
   await expect(page.locator('.department[data-id="leasing"] .task-item').first().locator('.status-pill')).toHaveText(changed);

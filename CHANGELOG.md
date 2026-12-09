@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Added read-only question-mark help beside Import JSON with restoration/transfer examples, review guidance and included-data replacement limits. Help never activates the file picker; focus returns to the correct help control after redraw. Import processing is unchanged. This extends partial 3C coverage.
+
 - Added a separate question-mark help button beside Export JSON, with purpose, two common uses, full-export scope and download/privacy limits. The read-only native dialog supports keyboard closing/focus return without starting an export. This is partial 3C coverage; other controls remain planned.
 
 - Added All/Open/Unassigned/Completed quick filters to Work Orders in the app and demo, with stable workspace totals, selected-view feedback and empty-result recovery. Selection is temporary and exports retain all records.

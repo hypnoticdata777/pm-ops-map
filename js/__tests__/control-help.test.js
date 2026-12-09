@@ -11,8 +11,8 @@ beforeEach(()=>{
  initControlHelp();
 });
 afterEach(()=>{closeControlHelp();vi.restoreAllMocks();});
-test('one scoped help entry describes the whole export and does not promise a saved backup',()=>{
- expect(data.CONTROL_HELP_ENTRIES).toHaveLength(1);const entry=data.getControlHelp('export-json');
+test('scoped help entries describes the whole export and does not promise a saved backup',()=>{
+ expect(data.CONTROL_HELP_ENTRIES).toHaveLength(2);const entry=data.getControlHelp('export-json');
  expect(entry.examples).toHaveLength(2);expect(entry.description).toContain('filtered');expect(entry.note).toContain('cannot confirm');expect(entry.note).toContain('unencrypted');
  expect(data.getControlHelp('unknown')).toBeUndefined();
 });
@@ -40,4 +40,17 @@ test('workspace shortcuts stay out of help and another modal is not stacked',()=
  document.getElementById('onboarding-modal').classList.remove('visible');button.click();const globalKey=vi.fn();document.addEventListener('keydown',globalKey);
  document.getElementById('control-help-close').dispatchEvent(new KeyboardEvent('keydown',{key:'z',ctrlKey:true,bubbles:true}));
  expect(globalKey).not.toHaveBeenCalled();document.removeEventListener('keydown',globalKey);
+});
+
+test('import help stays outside the file label, opens no picker and changes no data',()=>{
+ const help=document.getElementById('import-json-help');const input=document.getElementById('import-file-input');
+ const picker=vi.spyOn(input,'click');const importer=vi.fn();window.importJSON=importer;
+ const store=vi.spyOn(Storage.prototype,'setItem');help.click();
+ expect(help.closest('label')).toBeNull();expect(picker).not.toHaveBeenCalled();expect(importer).not.toHaveBeenCalled();expect(store).not.toHaveBeenCalled();
+ expect(dialog.textContent).toContain('review before confirming');expect(dialog.textContent).toContain('replaces included');expect(dialog.querySelectorAll('li')).toHaveLength(2);
+ closeControlHelp();expect(document.activeElement).toBe(help);
+});
+test('a redrawn import opener receives focus rather than the export help control',()=>{
+ const help=document.getElementById('import-json-help');help.click();const replacement=help.cloneNode(true);help.replaceWith(replacement);
+ closeControlHelp();expect(document.activeElement).toBe(replacement);
 });

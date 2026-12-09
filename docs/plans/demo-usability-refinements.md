@@ -10,9 +10,9 @@ This is the guided-demo delivery workstream, separate from the architecture phas
 
 | Refinement | Scope | State |
 |---|---|---|
-| 3A | Stronger application identity and compact sticky DEMO disclosure | Merged in PR #103; fresh physical-device evidence not recorded |
-| 3B | All/Open/Unassigned/Completed work-order filters in real app and demo | Merged in PR #104; operator has not yet tested filters on iPhone |
-| 3C | Tap/keyboard question-mark help with purpose and examples | Partial: Export JSON help implemented on review branch; remaining controls planned |
+| 3A | Stronger application identity and compact sticky DEMO disclosure | Merged in PR #103; operator reports successful iPhone header/disclosure check |
+| 3B | All/Open/Unassigned/Completed work-order filters in real app and demo | Merged in PR #104; operator reports successful iPhone filter check |
+| 3C | Tap/keyboard question-mark help with purpose and examples | Partial: Export JSON merged (#105); Import JSON on review branch; remaining controls planned |
 | 3D | Combined regression and fresh iPhone validation of refinements | Pending 3A–3C |
 | 4 | Operation overview, ownership, workload, operational-gap scenarios | Resume after 3D passes |
 | 5 | Cross-scenario documentation, browser and delivery review | After phase 4; publication is a separate deliberate action |
@@ -62,4 +62,12 @@ Tradeoffs: one filter at a time, no property/priority combination in this phase,
 
 Only the Export JSON question mark is implemented here. A sibling button opens one native read-only dialog using controlHelp.js and a known-ID catalogue in controlHelpData.js. The explanation includes two common uses, full-workspace scope despite filtering, and download/privacy limits. It renders text safely, supports Escape/Close and keyboard focus return, and never calls the exporter or requests permissions.
 
-No new storage keys, packages, backend, export schema or confirmation changes. Remaining import/CSV/handbook/clipboard/sync/audit/backups/alerts/reset help is planned, not implemented. This partial slice does not complete 3C or the 3D gate. The operator explicitly reported that 3B filters have not yet been tested on iPhone; keep that device check outstanding.
+No new storage keys, packages, backend, export schema or confirmation changes. Remaining CSV/handbook/clipboard/sync/audit/backups/alerts/reset help is planned, not implemented. This partial slice does not complete 3C or the 3D gate. The operator subsequently reported successful iPhone filter and Export-help checks; see the dated report below.
+
+## 3C next slice: Import JSON help
+
+Add a sibling question mark outside the import label, using the same native dialog and an import-json catalogue entry. Explain backup restoration and browser/device transfer, review before confirmation, matching-task updates and replacement of included team/work-order/portfolio data. Do not describe imports as append-only or every import as replacing every section. Help does not open the file picker or call the importer. Focus fallback follows the active help ID after redraw. Import logic, confirmation, schema and persistence remain unchanged. Other control help and 3D remain pending.
+
+## User-reported iPhone checkpoint
+
+On 2026-12-08, the operator reported that the hosted app header, DEMO disclosure, work-order filters and Export JSON question mark worked well on a physical iPhone, with filter screenshots supplied. Device/iOS version and exact deployed commit were not recorded. This is scoped user-reported evidence; Import JSON help, import/export recovery and the complete 3D walkthrough remain unverified on that device.

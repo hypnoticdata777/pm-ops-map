@@ -403,4 +403,4 @@ The shared controller now runs maintenance with read-only adapters in maintenanc
 
 ## Practical control help (partial 3C)
 
-controlHelpData.js owns a known-ID catalogue of purpose, examples and limits; only export-json exists in this slice. controlHelp.js safely fills one native dialog, installs a delegated trigger once, handles close/focus and suppresses workspace shortcuts. It imports no export/persistence functions. The question mark is a sibling of the actual action. Glossary definitions remain separate and unchanged.
+controlHelpData.js owns a known-ID catalogue of purpose, examples and limits; export-json and import-json are implemented. controlHelp.js safely fills one native dialog, installs a delegated trigger once, handles close/focus with fallback to the active help ID and suppresses workspace shortcuts. It imports no import/export/persistence functions. The question mark is a sibling of the actual action. Glossary definitions remain separate and unchanged.

@@ -2,7 +2,7 @@
 
 The single source of truth for what has shipped, what is in progress, and what comes next. The README's [Roadmap](../README.md#roadmap) section is the short version; this is the detail. Update this file in the same PR that finishes (or re-scopes) a step.
 
-**Last updated:** 2026-11-29 · **Current focus:** 3B merged in PR #104; 3C Export JSON help implemented as a partial slice on review branch. Remaining control help, device checks and 3D are pending. Architecture Phase 1C remains in progress.
+**Last updated:** 2026-12-08 · **Current focus:** 3B merged in PR #104 and Export JSON help merged in PR #105. Import JSON help is the next partial 3C slice on the review branch. Operator reports successful iPhone header/disclosure/filter/Export-help checks; remaining help, Import-help device testing and 3D are pending. Architecture Phase 1C remains in progress.
 
 ## Status at a glance
 
@@ -158,9 +158,9 @@ Before guided-demo phase 4, complete the [phase 3 usability refinement loop](pla
 
 | Refinement | Scope | Status |
 |---|---|---|
-| 3A | Stronger header, compact sticky DEMO disclosure, measured scroll clearance | Merged in PR #103; fresh device evidence pending |
-| 3B | Work-order quick filters in app and demo | Merged in PR #104; iPhone filter check explicitly pending |
-| 3C | Practical question-mark help | Partial: Export JSON only; other controls planned |
+| 3A | Stronger header, compact sticky DEMO disclosure, measured scroll clearance | Merged in PR #103; operator reports successful iPhone header/disclosure check |
+| 3B | Work-order quick filters in app and demo | Merged in PR #104; operator reports successful iPhone filter check |
+| 3C | Practical question-mark help | Partial: Export JSON merged (#105); Import JSON on review branch; other controls planned |
 | 3D | Combined validation and fresh iPhone check | Pending 3A–3C |
 
-These are guided-demo subphases, not the architecture phase numbers above. The operator's maintenance report does not validate the new orientation revision. Resume the four remaining scenarios only after the combined 3D gate.
+These are guided-demo subphases, not the architecture phase numbers above. The dated operator report covers header/disclosure, filters and Export JSON help; it does not establish the new Import help or full recovery behavior. Resume the four remaining scenarios only after the combined 3D gate.
