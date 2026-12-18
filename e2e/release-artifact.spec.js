@@ -86,6 +86,13 @@ test('JSON export and import recover the saved operating data after a reset',asy
   await page.getByRole('button',{name:'JSON export help',exact:true}).click();
   await expect(page.locator('#control-help-dialog')).toContainText('even when the board is filtered');
   await page.locator('#control-help-dialog').getByRole('button',{name:'Close',exact:true}).click();
+  for(const label of ['Tasks CSV help','Properties CSV help','Tenants CSV help','Vendors CSV help','Work orders CSV help']){
+    await page.getByRole('button',{name:label,exact:true}).click();
+    await expect(page.locator('#control-help-dialog')).toContainText('spreadsheet extract');
+    await expect(page.locator('#control-help-dialog')).toContainText('restore with Import JSON');
+    await page.locator('#control-help-dialog').getByRole('button',{name:'Close',exact:true}).click();
+    await expect(page.getByRole('button',{name:label,exact:true})).toBeFocused();
+  }
   expect(helpDownloads).toBe(0);page.removeListener('download',recordHelpDownload);
   const downloadPromise=page.waitForEvent('download');
   await page.locator('.stats-actions').getByRole('button',{name:/Export JSON/}).click();

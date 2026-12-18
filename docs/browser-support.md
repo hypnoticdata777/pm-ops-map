@@ -40,3 +40,7 @@ Automated checks cover touch-sized layout, keyboard containment/Escape/focus ret
 ## User-reported iPhone check — 2026-12-08
 
 On 2026-12-08, the operator reported that the hosted app header, DEMO disclosure, work-order filters and Export JSON question mark worked well on a physical iPhone, with filter screenshots supplied. Device/iOS version and exact deployed commit were not recorded. This is scoped user-reported evidence; Import JSON help, import/export recovery and the complete 3D walkthrough remain unverified on that device.
+
+## CSV export help (partial 3C)
+
+Automated checks cover all five question marks in real/demo modes, unchanged storage, no download or privacy confirmation from help, keyboard/focus return, phone-width wrapping and short-landscape containment. Actual export actions are checked for expected CSV fields; hidden work orders stay included and the existing sensitive-data prompt can still cancel export. Extracted-artifact checks open each explanation without requesting a download. Physical iPhone checks of these new controls remain pending. Import JSON help merged in PR #111; no new device result has been reported for it.
