@@ -102,13 +102,15 @@ Or with Node: `npm install && npm start`
 
 ---
 
-## JSON export and import help
+## JSON and CSV control help
 
 Tap the **?** beside **Export JSON** for a short explanation and two common uses: keeping an independent copy and moving a workspace to another browser. Help describes the complete export, including records hidden by filters, and reminds you to find/check the downloaded file and protect unencrypted tenant data. Opening help does not start an export.
 
 Tap the **?** beside **Import JSON** to learn about restoring or moving a workspace, the review before confirmation, and which data importing replaces. Reading help does not open the file picker or change data. Export a separate copy first if you want to keep your current workspace.
 
-These are partial contextual-help coverage (3C); other toolbar explanations remain planned. The operator reports successful iPhone checks of the header, demo disclosure, filters and Export JSON help. Import JSON help and full recovery still need device testing.
+The five CSV export controls also have a **?** with purpose and two examples. **Export CSV** covers tasks; the others cover properties, tenants, vendors and work orders. These spreadsheet extracts include records hidden by filters. Use **Export JSON** for a workspace copy you can restore with **Import JSON**. Reading CSV help does not download anything or trigger the privacy confirmation.
+
+These are partial contextual-help coverage (3C); other toolbar explanations remain planned. The operator reports successful iPhone checks of the header, demo disclosure, filters and Export JSON help. Import JSON help, the new CSV help and full recovery still need device testing.
 
 ## Work-order quick filters
 

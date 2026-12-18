@@ -201,11 +201,26 @@
         <button class="btn btn-export" onclick="exportJSON()" title="Export config as JSON to share or back up">&#8595; Export JSON</button>
         <button type="button" class="control-help-button" id="export-json-help" data-control-help="export-json" aria-label="JSON export help" aria-haspopup="dialog" aria-controls="control-help-dialog">?</button>
       </span>
-      <button class="btn btn-export" onclick="exportCSV()" title="Export task list as CSV for spreadsheets">&#8595; Export CSV</button>
-      <button class="btn btn-export" onclick="exportPropertiesCSV()" title="Export properties as CSV for spreadsheets">&#8595; Properties CSV</button>
-      <button class="btn btn-export" onclick="exportTenantsCSV()" title="Export tenants as CSV for spreadsheets">&#8595; Tenants CSV</button>
-      <button class="btn btn-export" onclick="exportVendorsCSV()" title="Export vendors as CSV for spreadsheets">&#8595; Vendors CSV</button>
-      <button class="btn btn-export" onclick="exportWorkOrdersCSV()" title="Export work orders as CSV for spreadsheets">&#8595; Work Orders CSV</button>
+      <span class="control-help-pair">
+        <button class="btn btn-export" onclick="exportCSV()" title="Export task list as CSV for spreadsheets">&#8595; Export CSV</button>
+        <button type="button" class="control-help-button" id="export-csv-help" data-control-help="export-csv" aria-label="Tasks CSV help" aria-haspopup="dialog" aria-controls="control-help-dialog">?</button>
+      </span>
+      <span class="control-help-pair">
+        <button class="btn btn-export" onclick="exportPropertiesCSV()" title="Export properties as CSV for spreadsheets">&#8595; Properties CSV</button>
+        <button type="button" class="control-help-button" id="properties-csv-help" data-control-help="properties-csv" aria-label="Properties CSV help" aria-haspopup="dialog" aria-controls="control-help-dialog">?</button>
+      </span>
+      <span class="control-help-pair">
+        <button class="btn btn-export" onclick="exportTenantsCSV()" title="Export tenants as CSV for spreadsheets">&#8595; Tenants CSV</button>
+        <button type="button" class="control-help-button" id="tenants-csv-help" data-control-help="tenants-csv" aria-label="Tenants CSV help" aria-haspopup="dialog" aria-controls="control-help-dialog">?</button>
+      </span>
+      <span class="control-help-pair">
+        <button class="btn btn-export" onclick="exportVendorsCSV()" title="Export vendors as CSV for spreadsheets">&#8595; Vendors CSV</button>
+        <button type="button" class="control-help-button" id="vendors-csv-help" data-control-help="vendors-csv" aria-label="Vendors CSV help" aria-haspopup="dialog" aria-controls="control-help-dialog">?</button>
+      </span>
+      <span class="control-help-pair">
+        <button class="btn btn-export" onclick="exportWorkOrdersCSV()" title="Export work orders as CSV for spreadsheets">&#8595; Work Orders CSV</button>
+        <button type="button" class="control-help-button" id="work-orders-csv-help" data-control-help="work-orders-csv" aria-label="Work orders CSV help" aria-haspopup="dialog" aria-controls="control-help-dialog">?</button>
+      </span>
       <button class="btn btn-export" onclick="downloadOperationsHandbook()" title="Download a Markdown SOP starter handbook from the current map">&#8595; Handbook .md</button>
       <button class="btn btn-export" onclick="downloadOperationsHandbookHTML()" title="Download a self-contained HTML version of the handbook">&#8595; Handbook .html</button>
       <button class="btn btn-export" onclick="printOperationsHandbook()" title="Open a print-friendly handbook view">Print Handbook</button>

@@ -12,7 +12,7 @@ This is the guided-demo delivery workstream, separate from the architecture phas
 |---|---|---|
 | 3A | Stronger application identity and compact sticky DEMO disclosure | Merged in PR #103; operator reports successful iPhone header/disclosure check |
 | 3B | All/Open/Unassigned/Completed work-order filters in real app and demo | Merged in PR #104; operator reports successful iPhone filter check |
-| 3C | Tap/keyboard question-mark help with purpose and examples | Partial: Export JSON merged (#105); Import JSON on review branch; remaining controls planned |
+| 3C | Tap/keyboard question-mark help with purpose and examples | Partial: JSON help merged (#105, #111); five CSV exports on review branch; remaining controls planned |
 | 3D | Combined regression and fresh iPhone validation of refinements | Pending 3A–3C |
 | 4 | Operation overview, ownership, workload, operational-gap scenarios | Resume after 3D passes |
 | 5 | Cross-scenario documentation, browser and delivery review | After phase 4; publication is a separate deliberate action |
@@ -62,7 +62,7 @@ Tradeoffs: one filter at a time, no property/priority combination in this phase,
 
 Only the Export JSON question mark is implemented here. A sibling button opens one native read-only dialog using controlHelp.js and a known-ID catalogue in controlHelpData.js. The explanation includes two common uses, full-workspace scope despite filtering, and download/privacy limits. It renders text safely, supports Escape/Close and keyboard focus return, and never calls the exporter or requests permissions.
 
-No new storage keys, packages, backend, export schema or confirmation changes. Remaining CSV/handbook/clipboard/sync/audit/backups/alerts/reset help is planned, not implemented. This partial slice does not complete 3C or the 3D gate. The operator subsequently reported successful iPhone filter and Export-help checks; see the dated report below.
+No new storage keys, packages, backend, export schema or confirmation changes. Remaining handbook/clipboard/sync/audit/backups/alerts/reset help is planned, not implemented. This partial slice does not complete 3C or the 3D gate. The operator subsequently reported successful iPhone filter and Export-help checks; see the dated report below.
 
 ## 3C next slice: Import JSON help
 
@@ -71,3 +71,11 @@ Add a sibling question mark outside the import label, using the same native dial
 ## User-reported iPhone checkpoint
 
 On 2026-12-08, the operator reported that the hosted app header, DEMO disclosure, work-order filters and Export JSON question mark worked well on a physical iPhone, with filter screenshots supplied. Device/iOS version and exact deployed commit were not recorded. This is scoped user-reported evidence; Import JSON help, import/export recovery and the complete 3D walkthrough remain unverified on that device.
+
+## 3C next slice: five CSV export explanations
+
+Import JSON help merged in PR #111. Add sibling question marks for Export CSV (tasks), Properties CSV, Tenants CSV, Vendors CSV and Work Orders CSV. Reuse the known-ID catalogue, existing native dialog, safe text rendering, keyboard/focus handling and styles; do not change exporters or privacy confirmation logic.
+
+Each entry explains the file contents, two common uses and that CSV is a spreadsheet extract. JSON export/import is the restore path. All category records are exported despite view filters. Tenant/work-order explanations describe unencrypted copies and the sensitive-data confirmation that may appear; property/vendor exports can also contain private notes, links or contact details. Do not promise a confirmed saved file or a complete workspace backup from CSV.
+
+Check all five help controls in real/demo modes, no downloads/confirmations/storage changes from help, actual CSV downloads, cancellation of the existing privacy prompt, hidden work-order inclusion, phone wrapping, short landscape and the extracted offline build. This slice keeps 3C partial. Import/CSV help and the full 3D walkthrough still need physical-device checks; earlier iPhone feedback remains scoped to the previously tested controls.

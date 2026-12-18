@@ -48,3 +48,48 @@ test('Import JSON still opens a picker and reviews a real export before cancel o
  expect(await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)))).toEqual(before);
  await page.setInputFiles('#import-file-input',file);await expect(review).toHaveClass(/visible/);await page.locator('#import-confirm-btn').click();await expect(review).not.toHaveClass(/visible/);await expect(page.locator('#save-toast')).toContainText('imported');
 });
+
+const csvExports=[
+ {id:'export-csv',label:'Tasks CSV help',action:'Export CSV',column:'Department',suffix:'.csv'},
+ {id:'properties-csv',label:'Properties CSV help',action:'Properties CSV',column:'Units',suffix:'-properties.csv'},
+ {id:'tenants-csv',label:'Tenants CSV help',action:'Tenants CSV',column:'Lease End',suffix:'-tenants.csv'},
+ {id:'vendors-csv',label:'Vendors CSV help',action:'Vendors CSV',column:'Trade',suffix:'-vendors.csv'},
+ {id:'work-orders-csv',label:'Work orders CSV help',action:'Work Orders CSV',column:'Estimated Cost',suffix:'-work-orders.csv'},
+];
+for(const demo of [false,true])test(`CSV help: ${demo?'demo':'real app'} all five explanations preserve data and request no download`,async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ if(demo){await page.goto('index.html?demo=1');await page.getByRole('button',{name:'Explore freely',exact:true}).click();}else await real(page);
+ let downloads=0,confirmations=0;page.on('download',()=>downloads++);page.on('dialog',async d=>{confirmations++;await d.dismiss();});
+ const before=await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)));
+ for(const item of csvExports){
+  const trigger=page.getByRole('button',{name:item.label,exact:true});await trigger.click();
+  await expect(dialog(page).getByRole('heading',{name:item.action,exact:true})).toBeVisible();await expect(dialog(page)).toContainText('spreadsheet extract');await expect(dialog(page)).toContainText('restore with Import JSON');await expect(dialog(page).locator('li')).toHaveCount(2);
+  await page.keyboard.press('Tab');await page.keyboard.press('Shift+Tab');await expect(dialog(page).getByRole('button',{name:'Close',exact:true})).toBeFocused();
+  await page.keyboard.press('Escape');await expect(trigger).toBeFocused();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ }
+ expect(downloads).toBe(0);expect(confirmations).toBe(0);expect(await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)))).toEqual(before);
+});
+test('CSV actions still download the correct files and filtered work orders are included',async({page})=>{
+ await page.goto('index.html?demo=1');await page.getByRole('button',{name:'Explore freely',exact:true}).click();await page.locator('#wo-tab').click();
+ await page.getByRole('group',{name:'Work-order filters'}).getByRole('button',{name:/^Completed work orders/}).click();await expect(page.locator('.wo-card')).toHaveCount(1);
+ let confirmations=0;page.on('dialog',async d=>{confirmations++;await d.accept();});
+ for(const item of csvExports){
+  const pending=page.waitForEvent('download');await page.locator('.stats-actions').getByRole('button',{name:new RegExp(item.action+'$')}).click();const download=await pending;
+  expect(download.suggestedFilename()).toContain(item.suffix);
+  const fs=await import('node:fs/promises');const csv=await fs.readFile(await download.path(),'utf8');expect(csv.split('\n')[0]).toContain(item.column);
+  if(item.id==='work-orders-csv'){expect(csv).toContain('No hot water in unit 7C');expect(csv).toContain('Gate keypad repaired');}
+ }
+ expect(confirmations).toBe(1);await expect(page.locator('.wo-card')).toHaveCount(1);
+});
+test('CSV privacy confirmation can still cancel; long help fits short landscape',async({page})=>{
+ await page.setViewportSize({width:844,height:320});await page.goto('index.html?demo=1');await page.getByRole('button',{name:'Explore freely',exact:true}).click();
+ for(const label of ['Tenants CSV help','Work orders CSV help']){
+  await page.getByRole('button',{name:label,exact:true}).click();await expect(dialog(page)).toContainText('unencrypted');
+  const bounds=await dialog(page).boundingBox();expect(bounds.y).toBeGreaterThanOrEqual(0);expect(bounds.y+bounds.height).toBeLessThanOrEqual(320);
+  await page.keyboard.press('Escape');await expect(page.getByRole('button',{name:label,exact:true})).toBeFocused();
+ }
+ let downloads=0,confirmations=0;page.on('download',()=>downloads++);page.on('dialog',async d=>{confirmations++;await d.dismiss();});
+ await page.getByRole('button',{name:/Tenants CSV$/}).click();await page.getByRole('button',{name:/Work Orders CSV$/}).click();
+ expect(confirmations).toBe(2);expect(downloads).toBe(0);
+});
