@@ -109,8 +109,12 @@ Check all four filters, workspace-wide counts, selected/keyboard focus, empty re
 
 ### Export JSON help check
 
-In the extracted app, open the question mark, confirm full-export guidance, then close it and verify no download occurred. Keep the normal export/import recovery journey intact. Export JSON and Import JSON help are implemented; remaining toolbar help is planned and no public release is implied.
+In the extracted app, open the question mark, confirm full-export guidance, then close it and verify no download occurred. Keep the normal export/import recovery journey intact. JSON import/export and five CSV export help entries are implemented; remaining toolbar help is planned and no public release is implied.
 
 ### Import JSON help check
 
 In the extracted app, open Import JSON help and verify the review/replacement guidance; closing must not open a file picker. Continue the normal export/import recovery journey and confirm it still works. User-reported iPhone header/disclosure/filter/Export-help checks are recorded in browser-support.md; new Import help and full recovery require their own device check.
+
+### CSV help checks
+
+In the extracted app, open all five CSV question marks, confirm the spreadsheet-versus-JSON-restore guidance, close them and verify no download occurs. Keep the JSON recovery journey intact. Source/production checks must also verify actual CSV downloads, full category scope despite filters and canceled sensitive exports. CSV help does not authorize a public release or establish physical iPhone compatibility.

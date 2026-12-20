@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Added read-only help beside all five CSV exports, with purposes, two examples, full-category scope and spreadsheet-versus-JSON recovery guidance. Sensitive export notes explain unencrypted copies and conditional confirmation. Export processing and shared help behavior are unchanged; 3C remains partial.
+
 - Added read-only question-mark help beside Import JSON with restoration/transfer examples, review guidance and included-data replacement limits. Help never activates the file picker; focus returns to the correct help control after redraw. Import processing is unchanged. This extends partial 3C coverage.
 
 - Added a separate question-mark help button beside Export JSON, with purpose, two common uses, full-export scope and download/privacy limits. The read-only native dialog supports keyboard closing/focus return without starting an export. This is partial 3C coverage; other controls remain planned.

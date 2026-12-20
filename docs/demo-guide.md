@@ -71,3 +71,11 @@ The ? beside Import JSON explains restoring a backup or moving a workspace from 
 ## User-reported iPhone check — 2026-12-08
 
 On 2026-12-08, the operator reported that the hosted app header, DEMO disclosure, work-order filters and Export JSON question mark worked well on a physical iPhone, with filter screenshots supplied. Device/iOS version and exact deployed commit were not recorded. This is scoped user-reported evidence; Import JSON help, import/export recovery and the complete 3D walkthrough remain unverified on that device.
+
+## CSV question-mark help
+
+The ? beside each CSV export explains its contents and two uses. Export CSV means the task list; Properties, Tenants, Vendors and Work Orders CSV cover those records. All records in that category are included, even when a view is filtered. CSV files are spreadsheet extracts; use JSON export/import to restore a workspace. Check unencrypted files before sharing, particularly tenant information and work-order notes.
+
+Opening help never starts a download or privacy confirmation. Close the help window, then use the export button to request a file. The existing sensitive-data confirmation may appear for tenant/work-order exports. Import JSON help is merged in PR #111; CSV help extends partial 3C coverage. Other control help and the final combined walkthrough remain planned. New Import/CSV help still needs physical iPhone testing.
+
+[CSV help at phone width](screenshots/17-csv-export-help.png) · [CSV question-mark controls](screenshots/18-csv-help-controls.png). Chromium captures; physical iPhone checks remain pending.
