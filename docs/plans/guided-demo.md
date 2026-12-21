@@ -1,6 +1,6 @@
 # Guided demo implementation specification
 
-Status: phases 1–3 implemented; PR #101 and #102 merged. Operator reports successful maintenance use on iPhone, without independently recorded device/OS or exact deployed revision. Refinement 3A merged in PR #103. 3B quick filters merged in PR #104, with a subsequent successful user-reported iPhone check. Export JSON help merged in PR #105; Import JSON help merged in PR #111; CSV export help is the next partial 3C slice; other control help, 3D and the other four scenarios remain pending.
+Status: phases 1–3 implemented; PR #101 and #102 merged. Operator reports successful maintenance use on iPhone, without independently recorded device/OS or exact deployed revision. Refinement 3A merged in PR #103. 3B quick filters merged in PR #104, with a subsequent successful user-reported iPhone check. Export JSON help merged in PR #105; Import JSON help merged in PR #111; CSV export help merged in PR #117; 3C-R1 maintenance clarity is implemented on the review branch before returning to handbook help; other control help, 3D and the other four scenarios remain pending.
 Date: 2026-11-25.
 
 ## Objective and verified baseline
@@ -128,6 +128,10 @@ No external service or new package dependency is required. Remaining inputs: ref
 
 ## Phase 3 refinement checkpoint
 
-The operator's successful maintenance test led to the bounded [3A–3D usability loop](demo-usability-refinements.md). 3A strengthens identity and collapses the sticky DEMO explanation, with measured scroll clearance. Quick filters (3B) merged in PR #104, with a successful user-reported iPhone check; Export JSON help merged in PR #105 and Import JSON help merged in PR #111; CSV export help is the next partial 3C slice; other control help remains planned. Fresh combined/device validation (3D) gates the return to phase 4. No other scenarios are enabled by 3A.
+The operator's successful maintenance test led to the bounded [3A–3D usability loop](demo-usability-refinements.md). 3A strengthens identity and collapses the sticky DEMO explanation, with measured scroll clearance. Quick filters (3B) merged in PR #104, with a successful user-reported iPhone check; Export JSON help merged in PR #105 and Import JSON help merged in PR #111; CSV export help merged in PR #117; 3C-R1 maintenance clarity is implemented on the review branch before returning to handbook help; other control help remains planned. Fresh combined/device validation (3D) gates the return to phase 4. No other scenarios are enabled by 3A.
 
 On 2026-12-08, the operator reported that the hosted app header, DEMO disclosure, work-order filters and Export JSON question mark worked well on a physical iPhone, with filter screenshots supplied. Device/iOS version and exact deployed commit were not recorded. This is scoped user-reported evidence; Import JSON help, import/export recovery and the complete 3D walkthrough remain unverified on that device.
+
+## Bounded refinement checkpoint: 3C-R1
+
+Follow [Maintenance demo clarity](maintenance-demo-clarity.md) for the distinct scenario heading/help, labeled work-order priorities and verification. These three steps are one refinement within incomplete 3C. Return to handbook help, then remaining controls; 3D still gates the four remaining phase 4 scenarios. Work-order CSV upload/mapping is separate backlog work and must not be promised by the tour.

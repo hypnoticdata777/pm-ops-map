@@ -5233,3 +5233,16 @@ button.wo-stat-pill:focus-visible { outline: 3px solid #1976d2; outline-offset: 
 .control-help-dialog ul { padding-left: 22px; margin: 10px 0 18px; }
 .control-help-dialog li + li { margin-top: 8px; }
 .control-help-note { padding: 12px; border-left: 3px solid #aac4d0; background: #f1f7fb; }
+
+/* 3C-R1: distinguish the maintenance goal from its current step. */
+.demo-tour-goal { padding: 16px; margin-bottom: 18px; border: 1px solid #a8bfd0; border-left: 4px solid #155e86; border-radius: 10px; background: #e4eef7; }
+.demo-tour-goal-heading { display: flex; align-items: flex-start; gap: 12px; }
+.demo-tour-goal h2 { flex: 1; min-width: 0; margin: 0; font-size: clamp(22px, 3vw, 28px); line-height: 1.25; }
+.demo-tour-goal .control-help-button { flex: 0 0 44px; }
+.demo-tour-goal p { margin: 10px 0 0; }
+/* Priority stays readable on touch devices and independent of completion. */
+.wo-card-top { flex-wrap: wrap; }
+.wo-card-location { flex-basis: 160px; }
+.wo-priority-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 6px; border: 1px solid #c4d2d9; border-radius: 6px; background: #f3f7f9; color: #263238; font-size: 11px; font-weight: 700; line-height: 1.4; white-space: nowrap; }
+.wo-priority-badge .priority-dot { width: 10px; height: 10px; cursor: default; }
+.wo-priority-badge .priority-dot:hover { transform: none; }

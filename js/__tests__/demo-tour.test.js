@@ -92,3 +92,14 @@ test('malformed stored JSON is ignored without claiming browser storage failed',
   localStorage.setItem(DEMO_TOUR_KEY,'{broken');expect(prefs.read()).toEqual({version:1,checkpoints:{}});
   expect(prefs.volatile).toBe(false);
 });
+
+test('maintenance goal is distinct from the step; its help does not navigate or save progress',()=>{
+ tour.destroy();prefs=createTourPreferences({enabled:true,storage:localStorage,scenarios:DEMO_SCENARIOS});
+ tour=createDemoTour({root,enabled:true,preferences:prefs,navigate,check:()=>true,target:()=>document.getElementById('example')});tour.start('maintenance');
+ const goal=root.querySelector('.demo-tour-goal');expect(goal).not.toBeNull();
+ expect(goal.querySelector('h2').textContent).toBe('Tighten maintenance flow');expect(goal.textContent).toContain('Give each repair a clear owner and a visible next step.');
+ expect(goal.querySelector('h3,[role="status"]')).toBeNull();expect(root.querySelector('h3').textContent).toBe('See the problem');
+ const help=goal.querySelector('[data-control-help="maintenance-overview"]');expect(help).not.toBeNull();expect(help.hasAttribute('data-tour')).toBe(false);
+ const before=localStorage.getItem(DEMO_TOUR_KEY);navigate.mockClear();help.click();
+ expect(localStorage.getItem(DEMO_TOUR_KEY)).toBe(before);expect(navigate).not.toHaveBeenCalled();expect(root.textContent).toContain('Step 1 of 5');
+});

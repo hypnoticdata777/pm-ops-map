@@ -122,6 +122,13 @@ test('the extracted demo opens its chooser and supports exploration without chan
   await clickDemoButton(page, 'Demo choices');
   await page.locator('#demo-tour article').filter({hasText:'Tighten maintenance flow'}).getByRole('button',{name:'Try this demo'}).click();
   const guidance=page.locator('#demo-tour');const repair=page.locator('#wo-card-demo-wo-1');
+  await expect(guidance.locator('.demo-tour-goal')).toContainText('Give each repair a clear owner');
+  const priorHelp=await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)));
+  const overview=page.getByRole('button',{name:'Maintenance demo help',exact:true});await overview.click();
+  await expect(page.locator('#control-help-dialog')).toContainText('does not upload a work-order CSV');
+  await page.locator('#control-help-dialog').getByRole('button',{name:'Close',exact:true}).click();await expect(overview).toBeFocused();
+  expect(await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)))).toEqual(priorHelp);
+  await expect(page.locator('#wo-card-demo-wo-6 .wo-priority-badge')).toHaveText('Medium priority');
   const filters=page.getByRole('group',{name:'Work-order filters'});
   await filters.getByRole('button',{name:/^Completed work orders/}).click();
   await expect(page.locator('.wo-card')).toHaveCount(1);

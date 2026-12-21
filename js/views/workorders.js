@@ -44,8 +44,7 @@ function buildWorkOrderCard(wo) {
           <span class="wo-property">${escapeHtml(wo.property)}</span>
           ${wo.unit ? `<span class="wo-unit">Unit ${escapeHtml(wo.unit)}</span>` : ''}
         </div>
-        <span class="priority-dot priority-${priority}"
-              title="Priority: ${PRIORITY_LABELS[priority]}"></span>
+        <span class="wo-priority-badge"><span class="priority-dot priority-${priority}" aria-hidden="true"></span>${PRIORITY_LABELS[priority]} priority</span>
       </div>
       <div class="wo-card-title">${escapeHtml(wo.title)}</div>
       ${wo.notes  ? `<div class="wo-card-notes">${escapeHtml(wo.notes)}</div>` : ''}

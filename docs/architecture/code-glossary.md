@@ -404,3 +404,9 @@ The shared controller now runs maintenance with read-only adapters in maintenanc
 ## Practical control help (partial 3C)
 
 controlHelpData.js owns a known-ID catalogue of purpose, examples and limits; JSON import/export and five CSV export entries are implemented. controlHelp.js safely fills one native dialog, installs a delegated trigger once, handles close/focus with fallback to the active help ID and suppresses workspace shortcuts. It imports no import/export/persistence functions. The question mark is a sibling of the actual action. Glossary definitions remain separate and unchanged.
+
+## 3C-R1 maintenance clarity
+
+`demoTour.js` renders the maintenance-only goal header and the delegated maintenance-overview question mark. The title stays the focusable h2 and the step title stays h3 below it. `demoScenarios.js` supplies the single purpose sentence; `controlHelpData.js` supplies read-only examples and limits through the unchanged shared dialog. The help trigger has no data-tour action, so reading it does not change the current step.
+
+`views/workorders.js` renders a wo-priority-badge using the existing normalized priority and PRIORITY_LABELS for all work-order statuses in real/demo modes. Its colored dot is aria-hidden; text communicates priority on touch devices and without color. Scoped CSS supports wrapping without changing shared task-dot styling. No schema, persistence key or business action is added.
