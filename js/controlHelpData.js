@@ -1,7 +1,7 @@
 /** Practical control help is separate from approved glossary definitions.
  * @typedef {{id:string,title:string,description:string,examples:readonly string[],note:string}} ControlHelpEntry
  */
-/** JSON import/export and five CSV exports are covered; other control help remains planned. @type {ReadonlyArray<ControlHelpEntry>} */
+/** JSON import/export and five CSV exports plus the maintenance demo overview are covered; other control help remains planned. @type {ReadonlyArray<ControlHelpEntry>} */
 export const CONTROL_HELP_ENTRIES = Object.freeze([
   {
     id:'export-json',
@@ -66,6 +66,13 @@ export const CONTROL_HELP_ENTRIES = Object.freeze([
       "Compare recorded estimated costs across work orders."
     ],
     "note": "CSV is a spreadsheet extract. Use Export JSON to keep a workspace copy you can restore with Import JSON. This unencrypted file can include tenant names and private notes. A sensitive-data confirmation may appear before export; protect the downloaded copy and check it before sharing."
+  },
+  {
+    id:'maintenance-overview',
+    title:'Tighten maintenance flow',
+    description:'Practice giving a fictional repair a clear owner and a visible next step. Start with the example, save an owner, move it to Scheduled, then review how to follow through.',
+    examples:['Find an unassigned repair and save a named owner.','Move the repair to Scheduled so the next stage is visible.'],
+    note:'This exercise does not upload a work-order CSV, contact a technician or book a visit. Scheduling and completion are recorded statuses; real coordination and repair verification still need to happen. Compatible PM Ops Map workspace JSON imports can include work orders, through import review.',
   },
 ]);
 /** @param {string} id */

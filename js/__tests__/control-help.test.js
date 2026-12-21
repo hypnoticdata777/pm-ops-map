@@ -12,7 +12,7 @@ beforeEach(()=>{
 });
 afterEach(()=>{closeControlHelp();vi.restoreAllMocks();});
 test('scoped help entries describes the whole export and does not promise a saved backup',()=>{
- expect(data.CONTROL_HELP_ENTRIES).toHaveLength(7);const entry=data.getControlHelp('export-json');
+ expect(data.CONTROL_HELP_ENTRIES).toHaveLength(8);const entry=data.getControlHelp('export-json');
  expect(entry.examples).toHaveLength(2);expect(entry.description).toContain('filtered');expect(entry.note).toContain('cannot confirm');expect(entry.note).toContain('unencrypted');
  expect(data.getControlHelp('unknown')).toBeUndefined();
 });
@@ -63,4 +63,10 @@ for(const {id,fn,title} of csvHelpCases)test(`${title} help explains spreadsheet
  expect(dialog.textContent).toContain('spreadsheet extract');expect(dialog.textContent).toContain('restore with Import JSON');
  expect(trigger.closest('button[onclick],label')).toBeNull();expect(exporter).not.toHaveBeenCalled();expect(store).not.toHaveBeenCalled();expect(confirmation).not.toHaveBeenCalled();
  const replacement=trigger.cloneNode(true);trigger.replaceWith(replacement);closeControlHelp();expect(document.activeElement).toBe(replacement);
+});
+
+test('maintenance overview uses the shared read-only dialog and accurately limits the exercise',()=>{
+ const trigger=document.createElement('button');trigger.dataset.controlHelp='maintenance-overview';document.body.append(trigger);const store=vi.spyOn(Storage.prototype,'setItem');
+ trigger.click();expect(dialog.open).toBe(true);expect(dialog.textContent).toContain('fictional repair');expect(dialog.textContent).toContain('Scheduled');expect(dialog.textContent).toContain('does not upload a work-order CSV');
+ expect(dialog.querySelectorAll('li')).toHaveLength(2);expect(store).not.toHaveBeenCalled();closeControlHelp();expect(document.activeElement).toBe(trigger);
 });

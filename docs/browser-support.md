@@ -44,3 +44,7 @@ On 2026-12-08, the operator reported that the hosted app header, DEMO disclosure
 ## CSV export help (partial 3C)
 
 Automated checks cover all five question marks in real/demo modes, unchanged storage, no download or privacy confirmation from help, keyboard/focus return, phone-width wrapping and short-landscape containment. Actual export actions are checked for expected CSV fields; hidden work orders stay included and the existing sensitive-data prompt can still cancel export. Extracted-artifact checks open each explanation without requesting a download. Physical iPhone checks of these new controls remain pending. Import JSON help merged in PR #111; no new device result has been reported for it.
+
+## 3C-R1 goal help and labeled priority
+
+Automated coverage exercises the separated maintenance goal/step structure, read-only help without tour/storage mutation, keyboard focus after a redraw, phone/short-landscape containment, sticky-banner clearance, completed-card priorities and real work orders retaining labels through all stages/reload. The extracted-package maintenance journey opens this help and verifies the completed example’s Medium priority label. No physical iPhone result is recorded for the new header/help/badges; obtain a focused check after deployment.

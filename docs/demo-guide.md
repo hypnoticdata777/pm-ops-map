@@ -79,3 +79,13 @@ The ? beside each CSV export explains its contents and two uses. Export CSV mean
 Opening help never starts a download or privacy confirmation. Close the help window, then use the export button to request a file. The existing sensitive-data confirmation may appear for tenant/work-order exports. Import JSON help is merged in PR #111; CSV help extends partial 3C coverage. Other control help and the final combined walkthrough remain planned. New Import/CSV help still needs physical iPhone testing.
 
 [CSV help at phone width](screenshots/17-csv-export-help.png) · [CSV question-mark controls](screenshots/18-csv-help-controls.png). Chromium captures; physical iPhone checks remain pending.
+
+## 3C-R1: Maintenance goal and priority labels
+
+The shaded goal header stays above Step X of 5. Tap Maintenance demo help for the purpose, examples and limits; reading it does not advance the tour or save data. Close/Escape returns to the question mark, including after the tour redraws. Continue the existing saved-owner and Scheduled steps as before.
+
+Work-order cards label High/Medium/Low priority as text beside the decorative color. The completed gate repair retains Medium priority: priority and status are separate. Labels apply in the real app too. This does not dispatch a technician, book access or verify a repair. Work-order CSV uploads/mapping are separate backlog work; compatible workspace JSON imports remain available through review.
+
+Implementation is on the 3C-R1 review branch. New phone checks are required after deployment; earlier iPhone feedback does not validate these changes. Return to handbook help in incomplete 3C after this refinement; 3D remains the final combined walkthrough.
+
+[Maintenance goal](screenshots/19-maintenance-goal.png) · [Overview help](screenshots/20-maintenance-overview-help.png) · [Completed priority label](screenshots/21-work-order-priority.png). Phone-width Chromium captures; deployed iPhone testing remains pending.

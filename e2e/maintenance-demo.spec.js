@@ -57,3 +57,25 @@ test('a full JSON import clears active guidance and returns to the chooser',asyn
  await expect(panel(page)).toContainText('What would you like to try?');
  expect(await page.evaluate(()=>localStorage.getItem('pm-ops-demo-tour-v1'))).toBeNull();
 });
+
+test('phone: distinct maintenance goal help is read-only and restores focus after a redraw',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await start(page);const goal=panel(page).locator('.demo-tour-goal');
+ await expect(goal.getByRole('heading',{name:'Tighten maintenance flow',exact:true})).toBeVisible();await expect(goal).toContainText('Give each repair a clear owner and a visible next step.');
+ expect((await panel(page).locator('h3').boundingBox()).y).toBeGreaterThan((await goal.boundingBox()).y+(await goal.boundingBox()).height);
+ const before=await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)));const trigger=page.getByRole('button',{name:'Maintenance demo help',exact:true});await trigger.click();
+ const help=page.locator('#control-help-dialog');await expect(help).toContainText('fictional repair');await expect(help).toContainText('does not upload a work-order CSV');
+ await expect(panel(page)).toContainText('Step 1 of 5');await page.keyboard.press('Tab');await page.keyboard.press('Shift+Tab');await expect(help.getByRole('button',{name:'Close',exact:true})).toBeFocused();
+ await page.evaluate(()=>window.renderWorkOrdersView());await page.keyboard.press('Escape');await expect(trigger).toBeFocused();
+ expect(await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)))).toEqual(before);await expect(panel(page)).toContainText('Step 1 of 5');
+ await next(page).click();await expect(panel(page)).toContainText('Step 2 of 5');await expect(next(page)).toBeDisabled();
+ await page.setViewportSize({width:844,height:320});await trigger.click();const box=await help.boundingBox();expect(box.y).toBeGreaterThanOrEqual(0);expect(box.y+box.height).toBeLessThanOrEqual(320);
+ await help.getByRole('button',{name:'Close',exact:true}).click();await expect(trigger).toBeFocused();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+test('completed demo cards retain labeled priority; medium orange does not mean unfinished',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('index.html?demo=1');await panel(page).getByRole('button',{name:'Explore freely',exact:true}).click();await page.locator('#wo-tab').click();
+ const filters=page.getByRole('group',{name:'Work-order filters'});await filters.getByRole('button',{name:/^Completed work orders/}).click();
+ const completed=page.locator('.wo-card');await expect(completed).toContainText('Gate keypad repaired');await expect(completed.locator('.wo-priority-badge')).toHaveText('Medium priority');await expect(completed.locator('.priority-medium')).toHaveAttribute('aria-hidden','true');
+ await filters.getByRole('button',{name:/^All work orders/}).click();await expect(card(page).locator('.wo-priority-badge')).toHaveText('High priority');
+ const before=await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)));await page.reload();await panel(page).getByRole('button',{name:'Explore freely',exact:true}).click();await page.locator('#wo-tab').click();
+ await expect(page.locator('#wo-card-demo-wo-6 .wo-priority-badge')).toHaveText('Medium priority');expect(await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)))).toEqual(before);
+});

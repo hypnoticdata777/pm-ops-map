@@ -52,3 +52,13 @@ test('exports include hidden records and import refreshes counts without persist
  await expect(filter(page,'Completed')).toHaveAttribute('aria-pressed','true');await expect(filter(page,'All')).toHaveText('All 5');
  await expect(filter(page,'Completed')).toHaveText('0 completed');await expect(page.locator('.wo-card')).toHaveCount(0);
 });
+
+test('real work-order priority remains visible through every stage and after reload',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('index.html');await page.locator('#company-input').fill('Priority Label Co');await page.getByRole('button',{name:/Start setup/}).click();await page.locator('#wo-tab').click();
+ await page.getByRole('button',{name:'+ New Work Order',exact:true}).click();await page.locator('#wo-property').fill('Priority test property');await page.locator('#wo-title').fill('Check the priority label');await page.locator('#wo-priority').selectOption('low');await page.locator('#wo-submit-btn').click();
+ const order=page.locator('.wo-card');await expect(order.locator('.wo-priority-badge')).toHaveText('Low priority');
+ for(const stage of ['Scheduled','In Progress','Completed']){await order.getByRole('button',{name:new RegExp(stage)}).click();await expect(order.locator('.wo-priority-badge')).toHaveText('Low priority');}
+ await page.reload();await page.locator('#wo-tab').click();await expect(page.locator('.wo-column').filter({has:page.locator('.wo-col-title').filter({hasText:'Completed'})}).locator('.wo-priority-badge')).toHaveText('Low priority');
+ await order.getByRole('button',{name:'Edit',exact:true}).click();await page.locator('#wo-priority').selectOption('high');await page.locator('#wo-submit-btn').click();await expect(order.locator('.wo-priority-badge')).toHaveText('High priority');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});

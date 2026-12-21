@@ -12,8 +12,8 @@ This is the guided-demo delivery workstream, separate from the architecture phas
 |---|---|---|
 | 3A | Stronger application identity and compact sticky DEMO disclosure | Merged in PR #103; operator reports successful iPhone header/disclosure check |
 | 3B | All/Open/Unassigned/Completed work-order filters in real app and demo | Merged in PR #104; operator reports successful iPhone filter check |
-| 3C | Tap/keyboard question-mark help with purpose and examples | Partial: JSON help merged (#105, #111); CSV export help merged (#117); 3C-R1 clarity planned, then handbook help |
-| 3C-R1 | Maintenance goal header/help and visible work-order priority | Planned; three steps, then return to 3C handbook help |
+| 3C | Tap/keyboard question-mark help with purpose and examples | Partial: JSON help merged (#105, #111); CSV export help merged (#117); 3C-R1 implemented on review branch; iPhone check pending, then handbook help |
+| 3C-R1 | Maintenance goal header/help and visible work-order priority | Implemented on review branch; focused iPhone check and review pending, then return to 3C handbook help |
 | 3D | Combined regression and fresh iPhone validation of refinements | Pending 3A–3C |
 | 4 | Operation overview, ownership, workload, operational-gap scenarios | Resume after 3D passes |
 | 5 | Cross-scenario documentation, browser and delivery review | After phase 4; publication is a separate deliberate action |

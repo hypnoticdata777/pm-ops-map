@@ -1,5 +1,7 @@
 # Screenshot provenance
 
+- `19-maintenance-goal.png`, `20-maintenance-overview-help.png` and `21-work-order-priority.png`: 3C-R1 on `feat/maintenance-demo-clarity`, based on master `7359b59` plus planning commit `93cff73`, captured at 390 × 844 in Chromium. Show the separated goal, shared overview help and completed Medium priority card. Desktop and short-landscape checks are separate automated evidence; no physical iPhone result is claimed for this revision.
+
 - `17-csv-export-help.png` and `18-csv-help-controls.png`: partial refinement 3C, branch `feat/csv-export-help`, based on `6b65a12`, captured 2026-12-18 in Chromium at 390 × 844. Show the Work Orders CSV explanation and the toolbar with all five CSV question marks. These are automated phone-width captures, not physical iPhone evidence.
 
 - `16-import-json-help.png`: next partial refinement 3C slice, branch `feat/import-json-help`, based on `e959c43`, captured 2026-12-08 at 390 × 844 in Chromium. Shows read-only Import JSON help in demo mode. Not a physical iPhone capture; the earlier user-reported device check predates this change.

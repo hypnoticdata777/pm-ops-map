@@ -118,3 +118,7 @@ In the extracted app, open Import JSON help and verify the review/replacement gu
 ### CSV help checks
 
 In the extracted app, open all five CSV question marks, confirm the spreadsheet-versus-JSON-restore guidance, close them and verify no download occurs. Keep the JSON recovery journey intact. Source/production checks must also verify actual CSV downloads, full category scope despite filters and canceled sensitive exports. CSV help does not authorize a public release or establish physical iPhone compatibility.
+
+### 3C-R1 maintenance clarity
+
+In the extracted demo, verify the separate goal header, open its question mark and confirm no progress/storage changes, then complete the existing maintenance journey. The completed gate repair must show Medium priority. Check phone/desktop wrapping, short-landscape help, sticky-banner clearance and priority independence from status in source/production runs. Keep the deployed iPhone check outstanding until reported. No work-order CSV importer or public release is included.
