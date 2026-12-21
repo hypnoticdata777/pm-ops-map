@@ -89,3 +89,9 @@ Work-order cards label High/Medium/Low priority as text beside the decorative co
 Implementation is on the 3C-R1 review branch. New phone checks are required after deployment; earlier iPhone feedback does not validate these changes. Return to handbook help in incomplete 3C after this refinement; 3D remains the final combined walkthrough.
 
 [Maintenance goal](screenshots/19-maintenance-goal.png) · [Overview help](screenshots/20-maintenance-overview-help.png) · [Completed priority label](screenshots/21-work-order-priority.png). Phone-width Chromium captures; deployed iPhone testing remains pending.
+
+## Handbook question marks
+
+Handbook .md help explains an editable procedure draft; Handbook .html help explains a browser-readable snapshot; Print Handbook help explains the new window and browser print/PDF options. Each has two examples and reminders to review the draft and protect private output. JSON is the restore format. Reading help does not download, open a popup, print or alter data. The existing handbook actions remain available after closing help. New help still needs physical iPhone testing; 3C-R1’s device check also remains open after merge.
+
+[Handbook help at phone width](screenshots/22-handbook-help.png) · [Handbook controls](screenshots/23-handbook-controls.png). Chromium captures, not physical iPhone results.

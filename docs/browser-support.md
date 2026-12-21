@@ -48,3 +48,7 @@ Automated checks cover all five question marks in real/demo modes, unchanged sto
 ## 3C-R1 goal help and labeled priority
 
 Automated coverage exercises the separated maintenance goal/step structure, read-only help without tour/storage mutation, keyboard focus after a redraw, phone/short-landscape containment, sticky-banner clearance, completed-card priorities and real work orders retaining labels through all stages/reload. The extracted-package maintenance journey opens this help and verifies the completed example’s Medium priority label. No physical iPhone result is recorded for the new header/help/badges; obtain a focused check after deployment.
+
+## Handbook help (partial 3C)
+
+Automated checks cover all three explanations in real/demo modes, keyboard closing/focus, phone/short-landscape layout and no download/popup/confirmation/storage changes from help. Existing Markdown/HTML downloads are checked. The print test observes a new window and intercepts its print call; it does not validate an OS print dialog, physical printer or iPhone PDF integration. New handbook help and the merged R1 goal/priority change still require focused deployed iPhone checks.

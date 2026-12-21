@@ -1,7 +1,7 @@
 /** Practical control help is separate from approved glossary definitions.
  * @typedef {{id:string,title:string,description:string,examples:readonly string[],note:string}} ControlHelpEntry
  */
-/** JSON import/export and five CSV exports plus the maintenance demo overview are covered; other control help remains planned. @type {ReadonlyArray<ControlHelpEntry>} */
+/** JSON import/export and five CSV exports, three handbook controls and the maintenance demo overview are covered; other control help remains planned. @type {ReadonlyArray<ControlHelpEntry>} */
 export const CONTROL_HELP_ENTRIES = Object.freeze([
   {
     id:'export-json',
@@ -73,6 +73,36 @@ export const CONTROL_HELP_ENTRIES = Object.freeze([
     description:'Practice giving a fictional repair a clear owner and a visible next step. Start with the example, save an owner, move it to Scheduled, then review how to follow through.',
     examples:['Find an unassigned repair and save a named owner.','Move the repair to Scheduled so the next stage is visible.'],
     note:'This exercise does not upload a work-order CSV, contact a technician or book a visit. Scheduling and completion are recorded statuses; real coordination and repair verification still need to happen. Compatible PM Ops Map workspace JSON imports can include work orders, through import review.',
+  },
+  {
+    "id": "handbook-md",
+    "title": "Handbook .md",
+    "description": "Download an editable Markdown text handbook built from your current workspace, with operating summaries and starter procedures.",
+    "examples": [
+      "Adapt the starter procedures for your team.",
+      "Prepare a draft handbook for team review."
+    ],
+    "note": "Review and adapt this draft before operational use. It is not a verified policy or a workspace backup; use JSON export/import for recovery. The unencrypted file can contain private workspace details. A sensitive-data confirmation may appear before downloading."
+  },
+  {
+    "id": "handbook-html",
+    "title": "Handbook .html",
+    "description": "Download a self-contained, formatted handbook to open and read in a browser. It is a snapshot of your current workspace.",
+    "examples": [
+      "Read the operating handbook in a browser.",
+      "Review a formatted draft with your team."
+    ],
+    "note": "Review and adapt this draft before operational use. The downloaded snapshot does not update when the workspace changes and is not a workspace backup; use JSON export/import for recovery. The unencrypted file can contain private details. A sensitive-data confirmation may appear before downloading."
+  },
+  {
+    "id": "handbook-print",
+    "title": "Print Handbook",
+    "description": "Open the current handbook in a new browser window and request printing. Your browser may also offer saving as PDF.",
+    "examples": [
+      "Print a draft for a team review meeting.",
+      "Save a PDF copy if your browser offers that option."
+    ],
+    "note": "Your browser controls printing and PDF options; popups may need to be allowed. Review and adapt the draft before operational use. It is not a workspace backup; use JSON export/import for recovery. Printed or saved copies can contain private details. A sensitive-data confirmation may appear first."
   },
 ]);
 /** @param {string} id */

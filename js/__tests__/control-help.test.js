@@ -12,7 +12,7 @@ beforeEach(()=>{
 });
 afterEach(()=>{closeControlHelp();vi.restoreAllMocks();});
 test('scoped help entries describes the whole export and does not promise a saved backup',()=>{
- expect(data.CONTROL_HELP_ENTRIES).toHaveLength(8);const entry=data.getControlHelp('export-json');
+ expect(data.CONTROL_HELP_ENTRIES).toHaveLength(11);const entry=data.getControlHelp('export-json');
  expect(entry.examples).toHaveLength(2);expect(entry.description).toContain('filtered');expect(entry.note).toContain('cannot confirm');expect(entry.note).toContain('unencrypted');
  expect(data.getControlHelp('unknown')).toBeUndefined();
 });
@@ -69,4 +69,12 @@ test('maintenance overview uses the shared read-only dialog and accurately limit
  const trigger=document.createElement('button');trigger.dataset.controlHelp='maintenance-overview';document.body.append(trigger);const store=vi.spyOn(Storage.prototype,'setItem');
  trigger.click();expect(dialog.open).toBe(true);expect(dialog.textContent).toContain('fictional repair');expect(dialog.textContent).toContain('Scheduled');expect(dialog.textContent).toContain('does not upload a work-order CSV');
  expect(dialog.querySelectorAll('li')).toHaveLength(2);expect(store).not.toHaveBeenCalled();closeControlHelp();expect(document.activeElement).toBe(trigger);
+});
+
+const handbookHelpCases=[{"id": "handbook-md", "title": "Handbook .md", "fn": "downloadOperationsHandbook"}, {"id": "handbook-html", "title": "Handbook .html", "fn": "downloadOperationsHandbookHTML"}, {"id": "handbook-print", "title": "Print Handbook", "fn": "printOperationsHandbook"}];
+for(const {id,title,fn} of handbookHelpCases)test(`${title} help opens no download or print action`,()=>{
+ const trigger=document.querySelector(`button[data-control-help="${id}"]`);expect(trigger).not.toBeNull();const action=vi.fn();window[fn]=action;
+ const popup=vi.spyOn(window,'open').mockReturnValue(null);const confirmation=vi.spyOn(window,'confirm');const store=vi.spyOn(Storage.prototype,'setItem');trigger.click();
+ expect(dialog.open).toBe(true);expect(dialog.querySelector('h2').textContent).toBe(title);expect(dialog.querySelectorAll('li')).toHaveLength(2);expect(dialog.textContent).toContain('draft');expect(dialog.textContent).toContain('JSON export/import for recovery');
+ expect(trigger.closest('button[onclick],label')).toBeNull();expect(action).not.toHaveBeenCalled();expect(popup).not.toHaveBeenCalled();expect(confirmation).not.toHaveBeenCalled();expect(store).not.toHaveBeenCalled();closeControlHelp();expect(document.activeElement).toBe(trigger);
 });

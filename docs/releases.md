@@ -122,3 +122,7 @@ In the extracted app, open all five CSV question marks, confirm the spreadsheet-
 ### 3C-R1 maintenance clarity
 
 In the extracted demo, verify the separate goal header, open its question mark and confirm no progress/storage changes, then complete the existing maintenance journey. The completed gate repair must show Medium priority. Check phone/desktop wrapping, short-landscape help, sticky-banner clearance and priority independence from status in source/production runs. Keep the deployed iPhone check outstanding until reported. No work-order CSV importer or public release is included.
+
+### Handbook control help
+
+Open all three handbook question marks in the extracted app and check draft/recovery guidance without downloads. Source/production checks also cover real Markdown/HTML downloads and a print-window request. Retain the existing popup-blocked behavior and conditional sensitive-data confirmation. Browser PDF options are not guaranteed and require separate device testing. Opening help must never print or open a popup.

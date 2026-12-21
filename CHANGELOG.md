@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Added read-only help beside Markdown/HTML handbook downloads and Print Handbook, with examples, draft-review/privacy limits and JSON recovery guidance. Shared help and handbook actions are unchanged.
+
 - 3C-R1: separated the maintenance demo goal into a shaded header with read-only purpose/examples help. Work-order cards now label High/Medium/Low priority beside the color, including completed cards in both real/demo modes. Priority data, tour conditions and imports are unchanged. Focused deployed iPhone validation remains pending before closing this refinement.
 
 - Added read-only help beside all five CSV exports, with purposes, two examples, full-category scope and spreadsheet-versus-JSON recovery guidance. Sensitive export notes explain unencrypted copies and conditional confirmation. Export processing and shared help behavior are unchanged; 3C remains partial.

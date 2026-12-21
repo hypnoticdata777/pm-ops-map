@@ -93,3 +93,19 @@ test('CSV privacy confirmation can still cancel; long help fits short landscape'
  await page.getByRole('button',{name:/Tenants CSV$/}).click();await page.getByRole('button',{name:/Work Orders CSV$/}).click();
  expect(confirmations).toBe(2);expect(downloads).toBe(0);
 });
+
+const handbookHelp=[['Markdown handbook help','Handbook .md'],['HTML handbook help','Handbook .html'],['Handbook print help','Print Handbook']];
+for(const demo of [false,true])test(`handbook help: ${demo?'demo':'real app'} is read-only and keyboard accessible`,async({page})=>{
+ await page.setViewportSize({width:390,height:844});if(demo){await page.goto('index.html?demo=1');await page.getByRole('button',{name:'Explore freely',exact:true}).click();}else await real(page);
+ let downloads=0,popups=0,confirmations=0;page.on('download',()=>downloads++);page.on('popup',()=>popups++);page.on('dialog',async d=>{confirmations++;await d.dismiss();});const before=await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)));
+ for(const [label,title]of handbookHelp){const trigger=page.getByRole('button',{name:label,exact:true});await trigger.click();await expect(dialog(page).getByRole('heading',{name:title,exact:true})).toBeVisible();await expect(dialog(page)).toContainText('draft');await expect(dialog(page)).toContainText('JSON export/import for recovery');await expect(dialog(page).locator('li')).toHaveCount(2);
+ await page.keyboard.press('Tab');await page.keyboard.press('Shift+Tab');await expect(dialog(page).getByRole('button',{name:'Close',exact:true})).toBeFocused();await page.keyboard.press('Escape');await expect(trigger).toBeFocused();}
+ expect(downloads).toBe(0);expect(popups).toBe(0);expect(confirmations).toBe(0);expect(await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)))).toEqual(before);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await page.setViewportSize({width:844,height:320});await page.getByRole('button',{name:'Handbook print help',exact:true}).click();const box=await dialog(page).boundingBox();expect(box.y).toBeGreaterThanOrEqual(0);expect(box.y+box.height).toBeLessThanOrEqual(320);await page.keyboard.press('Escape');
+});
+test('handbook actions retain Markdown/HTML downloads and the print-window request',async({page})=>{
+ await page.addInitScript(()=>{const open=window.open;window.open=function(...args){const child=open.apply(window,args);if(child)child.print=()=>{child.__handbookPrintRequested=true;};return child;};});
+ await real(page);
+ for(const [name,extension]of [['Handbook .md','.md'],['Handbook .html','.html']]){const pending=page.waitForEvent('download');await page.getByRole('button',{name:new RegExp(name.replace('.','\\.')+'$')}).click();const file=await pending;expect(file.suggestedFilename()).toContain('operations-handbook'+extension);const fs=await import('node:fs/promises');const content=await fs.readFile(await file.path(),'utf8');expect(content).toContain('Operations Handbook');if(extension==='.md')expect(content).toContain('# Help Test Co');else expect(content.trim()).toMatch(/^<html>/i);}
+ const pending=page.waitForEvent('popup');await page.getByRole('button',{name:'Print Handbook',exact:true}).click();const popup=await pending;await expect(popup.locator('body')).toContainText('Help Test Co Operations Handbook');await expect.poll(()=>popup.evaluate(()=>window.__handbookPrintRequested)).toBe(true);await popup.close();
+});

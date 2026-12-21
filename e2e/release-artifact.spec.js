@@ -93,6 +93,12 @@ test('JSON export and import recover the saved operating data after a reset',asy
     await page.locator('#control-help-dialog').getByRole('button',{name:'Close',exact:true}).click();
     await expect(page.getByRole('button',{name:label,exact:true})).toBeFocused();
   }
+  for(const label of ['Markdown handbook help','HTML handbook help','Handbook print help']){
+    await page.getByRole('button',{name:label,exact:true}).click();
+    await expect(page.locator('#control-help-dialog')).toContainText('draft');
+    await expect(page.locator('#control-help-dialog')).toContainText('JSON export/import for recovery');
+    await page.locator('#control-help-dialog').getByRole('button',{name:'Close',exact:true}).click();
+  }
   expect(helpDownloads).toBe(0);page.removeListener('download',recordHelpDownload);
   const downloadPromise=page.waitForEvent('download');
   await page.locator('.stats-actions').getByRole('button',{name:/Export JSON/}).click();
