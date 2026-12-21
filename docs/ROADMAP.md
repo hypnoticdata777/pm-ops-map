@@ -2,7 +2,7 @@
 
 The single source of truth for what has shipped, what is in progress, and what comes next. The README's [Roadmap](../README.md#roadmap) section is the short version; this is the detail. Update this file in the same PR that finishes (or re-scopes) a step.
 
-**Last updated:** 2026-12-18 · **Current focus:** 3B merged in PR #104 and Export JSON help merged in PR #105. Import JSON help merged in PR #111; five CSV help entries are the next partial 3C slice on the review branch. Operator reports successful iPhone header/disclosure/filter/Export-help checks; remaining help, Import/CSV-help device testing and 3D are pending. Architecture Phase 1C remains in progress.
+**Current checkpoint:** JSON help (#105, #111) and CSV export help (#117) are merged. [3C-R1: Maintenance demo clarity](plans/maintenance-demo-clarity.md) is planned after iPhone feedback: distinct goal/header help, visible priority labels, and verification. Return to incomplete 3C handbook help afterward; remaining help, 3D and guided-demo phase 4 follow. Architecture Phase 1C remains in progress.
 
 ## Status at a glance
 
@@ -160,7 +160,8 @@ Before guided-demo phase 4, complete the [phase 3 usability refinement loop](pla
 |---|---|---|
 | 3A | Stronger header, compact sticky DEMO disclosure, measured scroll clearance | Merged in PR #103; operator reports successful iPhone header/disclosure check |
 | 3B | Work-order quick filters in app and demo | Merged in PR #104; operator reports successful iPhone filter check |
-| 3C | Practical question-mark help | Partial: JSON help merged (#105, #111); five CSV exports on review branch; other controls planned |
+| 3C | Practical question-mark help | Partial: JSON help merged (#105, #111); CSV export help merged (#117); 3C-R1 planned, then handbook help |
+| 3C-R1 | Maintenance demo clarity: three steps | Planned; return to 3C handbook help after verification/device check |
 | 3D | Combined validation and fresh iPhone check | Pending 3A–3C |
 
 These are guided-demo subphases, not the architecture phase numbers above. The dated operator report covers header/disclosure, filters and Export JSON help; it does not establish the new Import help or full recovery behavior. Resume the four remaining scenarios only after the combined 3D gate.
