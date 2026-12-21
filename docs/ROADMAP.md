@@ -2,7 +2,7 @@
 
 The single source of truth for what has shipped, what is in progress, and what comes next. The README's [Roadmap](../README.md#roadmap) section is the short version; this is the detail. Update this file in the same PR that finishes (or re-scopes) a step.
 
-**Current checkpoint:** JSON help (#105, #111) and CSV export help (#117) are merged. [3C-R1: Maintenance demo clarity](plans/maintenance-demo-clarity.md) is implemented on the review branch after iPhone feedback: distinct goal/header help, visible priority labels, and verification. Return to incomplete 3C handbook help afterward; remaining help, 3D and guided-demo phase 4 follow. Architecture Phase 1C remains in progress.
+**Current checkpoint:** JSON help (#105, #111), CSV help (#117) and [3C-R1 maintenance clarity](plans/maintenance-demo-clarity.md) (#118) are merged. R1’s focused iPhone check remains open. Handbook help is implemented on `feat/handbook-control-help` for review; remaining control help, combined 3D validation and guided-demo phase 4 follow. Architecture Phase 1C remains in progress.
 
 ## Status at a glance
 
@@ -160,8 +160,12 @@ Before guided-demo phase 4, complete the [phase 3 usability refinement loop](pla
 |---|---|---|
 | 3A | Stronger header, compact sticky DEMO disclosure, measured scroll clearance | Merged in PR #103; operator reports successful iPhone header/disclosure check |
 | 3B | Work-order quick filters in app and demo | Merged in PR #104; operator reports successful iPhone filter check |
-| 3C | Practical question-mark help | Partial: JSON help merged (#105, #111); CSV export help merged (#117); 3C-R1 on review branch; iPhone check pending, then handbook help |
-| 3C-R1 | Maintenance demo clarity: three steps | Implemented on review branch; review/device check pending, then return to 3C handbook help |
+| 3C | Practical question-mark help | Partial: JSON help merged (#105, #111); CSV export help merged (#117); 3C-R1 merged (#118), iPhone check pending; handbook help on review branch |
+| 3C-R1 | Maintenance demo clarity: three steps | Merged in PR #118; focused device check pending; handbook help preparation resumed |
 | 3D | Combined validation and fresh iPhone check | Pending 3A–3C |
 
 These are guided-demo subphases, not the architecture phase numbers above. The dated operator report covers header/disclosure, filters and Export JSON help; it does not establish the new Import help or full recovery behavior. Resume the four remaining scenarios only after the combined 3D gate.
+
+## Handbook-help checkpoint (partial 3C)
+
+PR #118 is merged; keep its focused deployed iPhone check open. The operator requested branch cleanup and resuming the next 3C work: help for Handbook .md, Handbook .html and Print Handbook. Reuse the existing read-only dialog/styles, explain editable Markdown versus an HTML snapshot versus a browser print request, and include review/privacy/recovery limits. PDF availability is browser-dependent, not a guaranteed app download. No handbook generator or printing behavior changes are included. Remaining clipboard/sync/audit/backups/alerts/reset help and 3D are pending. The verified merged-branch cleanup is recorded in [branch cleanup](branch-cleanup.md).

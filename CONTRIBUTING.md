@@ -278,3 +278,7 @@ Keep explanations/examples in controlHelpData.js and read-only dialog behavior i
 ### Maintenance clarity (3C-R1)
 
 Keep the scenario goal and step hierarchy distinct; maintenance overview help uses the existing known-ID catalogue/dialog and must not advance/save the tour. Work-order priority text must use the same normalized priority as its decorative dot, including completed cards. Preserve task-dot styling and model/storage outputs. Characterization changes may update only workOrdersView DOM hashes for this intentional UI delta; inspect them independently of model/persistence assertions. Work-order CSV upload/mapping must not be advertised by this exercise.
+
+### Handbook help and branch hygiene
+
+Keep handbook control help separate from generators: Markdown is editable text, HTML is a generated snapshot, and printing opens a popup and calls browser print after the existing conditional privacy confirmation. PDF options depend on the browser. Help must cause no download, popup, print, confirmation or storage write. Use one review branch per bounded task, remove it after merge, and preserve open PR branches until their changes are deliberately resolved. See docs/branch-cleanup.md for the cleanup record.

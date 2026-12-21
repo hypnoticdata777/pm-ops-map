@@ -12,8 +12,8 @@ This is the guided-demo delivery workstream, separate from the architecture phas
 |---|---|---|
 | 3A | Stronger application identity and compact sticky DEMO disclosure | Merged in PR #103; operator reports successful iPhone header/disclosure check |
 | 3B | All/Open/Unassigned/Completed work-order filters in real app and demo | Merged in PR #104; operator reports successful iPhone filter check |
-| 3C | Tap/keyboard question-mark help with purpose and examples | Partial: JSON help merged (#105, #111); CSV export help merged (#117); 3C-R1 implemented on review branch; iPhone check pending, then handbook help |
-| 3C-R1 | Maintenance goal header/help and visible work-order priority | Implemented on review branch; focused iPhone check and review pending, then return to 3C handbook help |
+| 3C | Tap/keyboard question-mark help with purpose and examples | Partial: JSON help merged (#105, #111); CSV export help merged (#117); 3C-R1 merged (#118), iPhone check pending; handbook help on review branch |
+| 3C-R1 | Maintenance goal header/help and visible work-order priority | Merged in PR #118; focused iPhone check pending; handbook help preparation resumed |
 | 3D | Combined regression and fresh iPhone validation of refinements | Pending 3A–3C |
 | 4 | Operation overview, ownership, workload, operational-gap scenarios | Resume after 3D passes |
 | 5 | Cross-scenario documentation, browser and delivery review | After phase 4; publication is a separate deliberate action |
@@ -84,3 +84,7 @@ Check all five help controls in real/demo modes, no downloads/confirmations/stor
 ## Current checkpoint: 3C-R1 maintenance demo clarity
 
 PR #117 is merged. New iPhone feedback identifies unclear separation between the maintenance goal and its step headings, plus an orange priority dot with no visible text. Follow [3C-R1: Maintenance demo clarity](maintenance-demo-clarity.md): goal/header explanation, labeled work-order priorities, then verification/docs/device check. This is one refinement inside incomplete 3C. Return to handbook help immediately afterward; remaining toolbar help precedes 3D and guided-demo phase 4. Work-order CSV importing is a separate backlog item, not supported behavior or a dependency for this return.
+
+## Handbook-help checkpoint (partial 3C)
+
+PR #118 is merged; keep its focused deployed iPhone check open. The operator requested branch cleanup and resuming the next 3C work: help for Handbook .md, Handbook .html and Print Handbook. Reuse the existing read-only dialog/styles, explain editable Markdown versus an HTML snapshot versus a browser print request, and include review/privacy/recovery limits. PDF availability is browser-dependent, not a guaranteed app download. No handbook generator or printing behavior changes are included. Remaining clipboard/sync/audit/backups/alerts/reset help and 3D are pending. The verified merged-branch cleanup is recorded in [branch cleanup](../branch-cleanup.md).

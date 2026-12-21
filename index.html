@@ -221,9 +221,18 @@
         <button class="btn btn-export" onclick="exportWorkOrdersCSV()" title="Export work orders as CSV for spreadsheets">&#8595; Work Orders CSV</button>
         <button type="button" class="control-help-button" id="work-orders-csv-help" data-control-help="work-orders-csv" aria-label="Work orders CSV help" aria-haspopup="dialog" aria-controls="control-help-dialog">?</button>
       </span>
-      <button class="btn btn-export" onclick="downloadOperationsHandbook()" title="Download a Markdown SOP starter handbook from the current map">&#8595; Handbook .md</button>
-      <button class="btn btn-export" onclick="downloadOperationsHandbookHTML()" title="Download a self-contained HTML version of the handbook">&#8595; Handbook .html</button>
-      <button class="btn btn-export" onclick="printOperationsHandbook()" title="Open a print-friendly handbook view">Print Handbook</button>
+      <span class="control-help-pair">
+        <button class="btn btn-export" onclick="downloadOperationsHandbook()" title="Download a Markdown SOP starter handbook from the current map">&#8595; Handbook .md</button>
+        <button type="button" class="control-help-button" id="handbook-md-help" data-control-help="handbook-md" aria-label="Markdown handbook help" aria-haspopup="dialog" aria-controls="control-help-dialog">?</button>
+      </span>
+      <span class="control-help-pair">
+        <button class="btn btn-export" onclick="downloadOperationsHandbookHTML()" title="Download a self-contained HTML version of the handbook">&#8595; Handbook .html</button>
+        <button type="button" class="control-help-button" id="handbook-html-help" data-control-help="handbook-html" aria-label="HTML handbook help" aria-haspopup="dialog" aria-controls="control-help-dialog">?</button>
+      </span>
+      <span class="control-help-pair">
+        <button class="btn btn-export" onclick="printOperationsHandbook()" title="Open a print-friendly handbook view">Print Handbook</button>
+        <button type="button" class="control-help-button" id="handbook-print-help" data-control-help="handbook-print" aria-label="Handbook print help" aria-haspopup="dialog" aria-controls="control-help-dialog">?</button>
+      </span>
       <span class="control-help-pair">
         <label class="btn btn-import" title="Import a previously exported JSON config">
           &#8593; Import JSON
