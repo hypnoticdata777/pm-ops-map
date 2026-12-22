@@ -126,3 +126,7 @@ In the extracted demo, verify the separate goal header, open its question mark a
 ### Handbook control help
 
 Open all three handbook question marks in the extracted app and check draft/recovery guidance without downloads. Source/production checks also cover real Markdown/HTML downloads and a print-window request. Retain the existing popup-blocked behavior and conditional sensitive-data confirmation. Browser PDF options are not guaranteed and require separate device testing. Opening help must never print or open a popup.
+
+### Copy/Paste State help
+
+In the extracted app, open/close both question marks with clipboard API counters and assert zero access. Preserve the existing JSON recovery journey. Source/production browser checks use deterministic clipboard mocks to cover actual Copy/Paste actions, review cancel/confirm and denied access. Do not claim native Safari clipboard or cross-device sharing was tested. The R1 iPhone sign-off is separate and does not validate clipboard help/recovery.

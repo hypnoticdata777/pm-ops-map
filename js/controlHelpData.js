@@ -1,7 +1,7 @@
 /** Practical control help is separate from approved glossary definitions.
  * @typedef {{id:string,title:string,description:string,examples:readonly string[],note:string}} ControlHelpEntry
  */
-/** JSON import/export and five CSV exports, three handbook controls and the maintenance demo overview are covered; other control help remains planned. @type {ReadonlyArray<ControlHelpEntry>} */
+/** JSON import/export and five CSV exports, three handbook controls, Copy/Paste State and the maintenance demo overview are covered; other control help remains planned. @type {ReadonlyArray<ControlHelpEntry>} */
 export const CONTROL_HELP_ENTRIES = Object.freeze([
   {
     id:'export-json',
@@ -103,6 +103,26 @@ export const CONTROL_HELP_ENTRIES = Object.freeze([
       "Save a PDF copy if your browser offers that option."
     ],
     "note": "Your browser controls printing and PDF options; popups may need to be allowed. Review and adapt the draft before operational use. It is not a workspace backup; use JSON export/import for recovery. Printed or saved copies can contain private details. A sensitive-data confirmation may appear first."
+  },
+  {
+    "id": "copy-state",
+    "title": "Copy State",
+    "description": "Copy the complete workspace as JSON text to this device’s clipboard, including records hidden by filters.",
+    "examples": [
+      "Transfer workspace text to another browser for Paste State.",
+      "Inspect the copied JSON in a trusted text editor."
+    ],
+    "note": "The text is unencrypted and may remain in clipboard history or device clipboard sharing. Copy State does not configure cross-device sharing; transfer the text using a method you trust. Browser clipboard access can be unavailable or denied. Use Export JSON if copying is unavailable. A sensitive-data confirmation may appear before copying."
+  },
+  {
+    "id": "paste-state",
+    "title": "Paste State",
+    "description": "Read compatible PM Ops Map workspace JSON from the clipboard and open an import review. Your workspace changes only after you confirm a valid import.",
+    "examples": [
+      "Load workspace text previously created by Copy State.",
+      "Review a workspace transferred from another browser before importing it."
+    ],
+    "note": "Confirming updates matching tasks and replaces included team, work-order and portfolio data. Export your current workspace first if you want a separate copy. Browser clipboard reading can be unavailable or denied; Import JSON is the file-based alternative. Paste only trusted workspace JSON, not a CSV or arbitrary text."
   },
 ]);
 /** @param {string} id */

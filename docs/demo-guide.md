@@ -86,12 +86,20 @@ The shaded goal header stays above Step X of 5. Tap Maintenance demo help for th
 
 Work-order cards label High/Medium/Low priority as text beside the decorative color. The completed gate repair retains Medium priority: priority and status are separate. Labels apply in the real app too. This does not dispatch a technician, book access or verify a repair. Work-order CSV uploads/mapping are separate backlog work; compatible workspace JSON imports remain available through review.
 
-Implementation is on the 3C-R1 review branch. New phone checks are required after deployment; earlier iPhone feedback does not validate these changes. Return to handbook help in incomplete 3C after this refinement; 3D remains the final combined walkthrough.
+PR #118 is merged and the latest user-reported iPhone check closes 3C-R1. Handbook help merged in #119; Copy/Paste State help is now the partial 3C slice. 3D remains the final combined walkthrough.
 
 [Maintenance goal](screenshots/19-maintenance-goal.png) · [Overview help](screenshots/20-maintenance-overview-help.png) · [Completed priority label](screenshots/21-work-order-priority.png). Phone-width Chromium captures; deployed iPhone testing remains pending.
 
 ## Handbook question marks
 
-Handbook .md help explains an editable procedure draft; Handbook .html help explains a browser-readable snapshot; Print Handbook help explains the new window and browser print/PDF options. Each has two examples and reminders to review the draft and protect private output. JSON is the restore format. Reading help does not download, open a popup, print or alter data. The existing handbook actions remain available after closing help. New help still needs physical iPhone testing; 3C-R1’s device check also remains open after merge.
+Handbook .md help explains an editable procedure draft; Handbook .html help explains a browser-readable snapshot; Print Handbook help explains the new window and browser print/PDF options. Each has two examples and reminders to review the draft and protect private output. JSON is the restore format. Reading help does not download, open a popup, print or alter data. The existing handbook actions remain available after closing help. Handbook help still needs its own physical iPhone check; the later user-reported R1 goal/help/priority check is recorded below.
 
 [Handbook help at phone width](screenshots/22-handbook-help.png) · [Handbook controls](screenshots/23-handbook-controls.png). Chromium captures, not physical iPhone results.
+
+## Clipboard help and current checkpoint
+
+Copy State and Paste State have separate question marks with purpose, two examples, clipboard/privacy limits and the JSON-file fallback. Reading help causes no clipboard access or import. Use the actual buttons after closing help; Paste opens the existing review before confirmation. Only trusted PM Ops Map workspace JSON is compatible, not CSV or arbitrary text.
+
+The latest user-reported iPhone check closes 3C-R1, supported by goal-header and priority-label screenshots. Exact browser/OS/version/commit were not recorded, and help interaction is user-reported. New clipboard help and full recovery still need their own device checks. Future date shortcuts and stage-selection ideas are recorded in plans/work-order-usability-backlog.md and are not implemented here.
+
+[Paste State help](screenshots/24-clipboard-help.png) · [Clipboard help controls](screenshots/25-clipboard-controls.png). Phone-width Chromium captures; clipboard help/recovery still need device checks.

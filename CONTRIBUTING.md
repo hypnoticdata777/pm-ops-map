@@ -282,3 +282,7 @@ Keep the scenario goal and step hierarchy distinct; maintenance overview help us
 ### Handbook help and branch hygiene
 
 Keep handbook control help separate from generators: Markdown is editable text, HTML is a generated snapshot, and printing opens a popup and calls browser print after the existing conditional privacy confirmation. PDF options depend on the browser. Help must cause no download, popup, print, confirmation or storage write. Use one review branch per bounded task, remove it after merge, and preserve open PR branches until their changes are deliberately resolved. See docs/branch-cleanup.md for the cleanup record.
+
+### Clipboard help and deferred work-order feedback
+
+Keep Copy/Paste explanations separate from io.js actions. Help must not read/write the clipboard or query permissions. Clipboard access/history/sharing depend on the browser/device; only compatible PM Ops Map JSON enters the existing import review, and confirmation can replace included data. Verify no action/storage mutation from help and retain cancel/denial behavior. WO-UX-1/WO-UX-2 are future proposals, not implicit clipboard-help scope or a new R1 detour.

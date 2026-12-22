@@ -112,6 +112,10 @@ The five CSV export controls also have a **?** with purpose and two examples. **
 
 These are partial contextual-help coverage (3C); other toolbar explanations remain planned. The operator reports successful iPhone checks of the header, demo disclosure, filters and Export JSON help. Import JSON help, the new CSV help and full recovery still need device testing.
 
+## Copy State and Paste State help
+
+Tap **?** beside either clipboard control for its purpose and examples. Copy State places the full workspace as unencrypted JSON text on this device’s clipboard; device history/sharing can keep copies. Transfer the text using a method you trust. Paste State reads compatible workspace JSON and opens an import review; confirming can replace included data. Export a separate JSON copy first if you want to retain your current workspace. Browser clipboard access can be unavailable or denied; JSON export/import is the file-based alternative. Reading help does not access the clipboard or request permission.
+
 ## Handbook control help
 
 The **?** beside **Handbook .md**, **Handbook .html** and **Print Handbook** explains the format and two common uses. Markdown is an editable text draft; HTML is a formatted browser-readable snapshot; Print opens a new window and requests printing, with PDF options controlled by your browser. Review and adapt the handbook before operational use. These outputs can contain private details and are not workspace backups; use JSON export/import for recovery. Reading help starts no download, popup or print request.
@@ -120,7 +124,7 @@ The **?** beside **Handbook .md**, **Handbook .html** and **Print Handbook** exp
 
 The maintenance walkthrough separates **Tighten maintenance flow** and its short purpose from the current step. Its **?** explains the fictional assignment/scheduling exercise and the tool’s limits. Work-order cards show **High**, **Medium** or **Low priority** beside the color in both the real app and demo. A completed record can keep Medium priority; completion is its status.
 
-The tool creates/edits work orders and imports compatible workspace JSON containing them. Work-order CSV upload/column mapping is not supported. PR #118 is merged; its focused deployed iPhone check remains pending. Handbook help is being prepared at the operator’s request while that check stays open. Neither work completes 3C or 3D.
+The tool creates/edits work orders and imports compatible workspace JSON containing them. Work-order CSV upload/column mapping is not supported. PR #118 is merged and 3C-R1 is closed on the latest user-reported iPhone check. Handbook help merged in #119; clipboard help continues partial 3C. The remaining control help and 3D walkthrough are still pending.
 
 ## Work-order quick filters
 
