@@ -1,5 +1,7 @@
 # Screenshot provenance
 
+- `26-brief-help.png`, `27-help-details.png`, `28-glossary-return.png` and `29-start-fresh.png`: 3C-R2 on `feat/help-brevity-demo-reset`, based on master `965bdfc`, captured at 390 × 844 in Chromium. Show the brief help, retained detail, contextual glossary return and Resume/Start fresh chooser. Desktop and short-landscape checks are separate automated evidence; no physical iPhone pass is recorded for R2.
+
 - `24-clipboard-help.png` and `25-clipboard-controls.png`: partial 3C Copy/Paste State help on `feat/clipboard-control-help`, based on master `b2f096e`, captured at 390 × 844 in Chromium. Show Paste State guidance and both clipboard question marks. The user-reported R1 iPhone sign-off is separate; no native clipboard, cross-device transfer or physical iPhone result is claimed for this new help.
 
 - `22-handbook-help.png` and `23-handbook-controls.png`: partial 3C handbook help on `feat/handbook-control-help`, based on master `c181614`, captured at 390 × 844 in Chromium. Show Print Handbook help and all three handbook question marks. Desktop and short-landscape layouts were inspected separately. Physical iPhone help/printing/PDF validation remains pending.

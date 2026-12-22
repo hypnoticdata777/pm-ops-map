@@ -37,6 +37,10 @@ let dialog = null;
 let returnFocus = null;
 let previousOverflow = '';
 let selectedTerm = '';
+/** @type {null | (()=>void)} */
+let returnToHelp = null;
+let delegated = false;
+let closing = false;
 /** @returns {HTMLInputElement} */
 function searchInput() { return /** @type {HTMLInputElement} */ (document.getElementById('glossary-search')); }
 /** @returns {HTMLSelectElement} */
@@ -66,10 +70,15 @@ function renderResults() {
   }
   root.scrollTop = 0;
 }
-/** Opening never changes workspace data or persists search history. @param {string} [id] */
-export function openGlossary(id = '') {
-  if (!dialog) return;
+/** Opening never changes workspace data or persists search history.
+ * @param {string} [id] @param {{onReturn?:()=>void}} [options]
+ */
+export function openGlossary(id = '', options = {}) {
+  if (!dialog || closing || (!dialog.open && document.querySelector('dialog[open]'))) return false;
   if (!dialog.open) {
+    returnToHelp = options.onReturn || null;
+    const back = document.getElementById('glossary-back-help');
+    if (back) back.hidden = !returnToHelp;
     returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     previousOverflow = document.body.style.overflow;
     dialog.showModal(); document.body.style.overflow = 'hidden';
@@ -81,8 +90,9 @@ export function openGlossary(id = '') {
   renderResults();
   searchInput().focus(); searchInput().select();
   if (entry) document.getElementById(`glossary-term-${entry.id}`)?.scrollIntoView({block:'nearest'});
+  return true;
 }
-export function closeGlossary() { dialog?.close(); }
+export function closeGlossary() { if(dialog?.open){closing=true;dialog.close();} }
 
 /** Install once at startup; delegated help buttons also work in rerendered views. */
 export function initGlossary() {
@@ -100,6 +110,7 @@ export function initGlossary() {
     searchInput().value = ''; category.value = ''; selectedTerm = ''; renderResults(); searchInput().focus();
   });
   document.getElementById('glossary-close')?.addEventListener('click', closeGlossary);
+  document.getElementById('glossary-back-help')?.addEventListener('click', closeGlossary);
   dialog.addEventListener('keydown', event => {
     // Keep application shortcuts (including workspace undo) out of this read-only dialog.
     event.stopPropagation();
@@ -115,7 +126,11 @@ export function initGlossary() {
     }
   });
   dialog.addEventListener('close', () => {
+    closing=false;
     document.body.style.overflow = previousOverflow;
+    const next = returnToHelp; returnToHelp = null;
+    const back = document.getElementById('glossary-back-help'); if(back)back.hidden=true;
+    if(next){returnFocus=null;next();return;}
     const fallback = document.getElementById('glossary-open');
     (returnFocus?.isConnected ? returnFocus : fallback)?.focus({preventScroll:true});
   });
@@ -124,8 +139,9 @@ export function initGlossary() {
     const rect = dialog.getBoundingClientRect();
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeGlossary();
   });
-  document.addEventListener('click', event => {
+  if (!delegated) document.addEventListener('click', event => {
     const target = event.target instanceof Element ? event.target.closest('button[data-glossary]') : null;
     if (target instanceof HTMLButtonElement) openGlossary(target.dataset.glossary);
   });
+  delegated = true;
 }

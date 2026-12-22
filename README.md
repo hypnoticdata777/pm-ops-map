@@ -112,6 +112,12 @@ The five CSV export controls also have a **?** with purpose and two examples. **
 
 These are partial contextual-help coverage (3C); other toolbar explanations remain planned. The operator reports successful iPhone checks of the header, demo disclosure, filters and Export JSON help. Import JSON help, the new CSV help and full recovery still need device testing.
 
+## Short help and Start fresh (3C-R2)
+
+Question-mark help now starts with a short purpose, a Try action and an essential warning. Open **More details** for the full explanation and examples. Related terms open the existing **Terms & Help** glossary; Back to help, Close or Escape returns to the same help. Closing help returns to its question mark.
+
+On the demo chooser, **Start fresh** sits with Resume/Review and Explore freely. It asks before clearing demo edits and progress and restoring the fictional data. Cancel keeps your session; your real workspace is preserved. The DEMO dropdown reset remains available, and session saving stays the default.
+
 ## Copy State and Paste State help
 
 Tap **?** beside either clipboard control for its purpose and examples. Copy State places the full workspace as unencrypted JSON text on this device’s clipboard; device history/sharing can keep copies. Transfer the text using a method you trust. Paste State reads compatible workspace JSON and opens an import review; confirming can replace included data. Export a separate JSON copy first if you want to retain your current workspace. Browser clipboard access can be unavailable or denied; JSON export/import is the file-based alternative. Reading help does not access the clipboard or request permission.

@@ -200,7 +200,7 @@ function initApp() {
     if(view==='workorders')setWorkOrderFilter('all');
     const tab = document.querySelector(`.nav-tab[data-view="${view}"]`);
     if (tab) switchView(view, tab);
-  });
+  }, resetDemo);
   document.getElementById('demo-choices')?.addEventListener('click', showDemoChoices);
   window.addEventListener(DEMO_REPLACED_EVENT, resetDemoTour);
   initNotifications();

@@ -15,7 +15,7 @@ test('phone: help explains the full export without a download, confirmation or s
 });
 test('keyboard help traps focus, Escape restores opener, then Export still downloads normally',async({page})=>{
  await real(page);await help(page).focus();await page.keyboard.press('Enter');
- await page.keyboard.press('Tab');await expect(dialog(page).getByRole('button',{name:'Close',exact:true})).toBeFocused();
+ await page.keyboard.press('Tab');await expect(dialog(page).locator('summary')).toBeFocused();
  await page.keyboard.press('Shift+Tab');await expect(dialog(page).getByRole('button',{name:'Close',exact:true})).toBeFocused();
  await page.keyboard.press('Escape');await expect(dialog(page)).not.toBeVisible();await expect(help(page)).toBeFocused();
  const pending=page.waitForEvent('download');await page.locator('.stats-actions').getByRole('button',{name:/Export JSON/}).click();expect((await pending).suggestedFilename()).toMatch(/\.json$/);
@@ -34,7 +34,7 @@ for(const demo of [false,true])test(`import help: ${demo?'demo':'real app'} open
  const before=await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)));
  const trigger=page.getByRole('button',{name:'JSON import help',exact:true});await trigger.click();
  await expect(dialog(page)).toContainText('review before confirming');await expect(dialog(page)).toContainText('replaces included');await expect(dialog(page).locator('li')).toHaveCount(2);
- await page.keyboard.press('Tab');await expect(dialog(page).getByRole('button',{name:'Close',exact:true})).toBeFocused();
+ await page.keyboard.press('Tab');await expect(dialog(page).locator('summary')).toBeFocused();
  await page.keyboard.press('Escape');await expect(trigger).toBeFocused();expect(pickers).toBe(0);
  expect(await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)))).toEqual(before);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
@@ -132,4 +132,31 @@ test('Copy and Paste State retain clipboard transfer, review, cancel and confirm
 test('clipboard denial keeps the workspace and import review unchanged',async({page})=>{
  await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{readText:async()=>{throw Error('Denied');},writeText:async()=>{throw Error('Denied');}}}));await real(page);const before=await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)));let messages=[];page.on('dialog',async d=>{messages.push(d.message());await d.dismiss();});
  await page.getByRole('button',{name:/Copy State$/}).click();await expect(page.locator('#save-toast')).toContainText('Clipboard access denied');await page.getByRole('button',{name:/Paste State$/}).click();await expect.poll(()=>messages.join(' ')).toContain('Could not read PM Ops state');await expect(page.locator('#import-review-modal')).not.toHaveClass(/visible/);expect(await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)))).toEqual(before);
+});
+
+test('R2: short help starts collapsed with visible warnings and keyboard access to every control',async({page})=>{
+ await real(page);
+ const names=['JSON export help','JSON import help','Copy State help','Paste State help'];
+ for(const name of names){
+  const trigger=page.getByRole('button',{name,exact:true});await trigger.click();const help=dialog(page);await expect(help.locator('#control-help-details')).not.toHaveAttribute('open');await expect(help.locator('#control-help-description')).not.toBeVisible();await expect(help.locator('#control-help-warning')).toBeVisible();
+  const words=await help.evaluate(root=>['control-help-summary','control-help-action','control-help-warning'].map(id=>root.querySelector('#'+id).textContent).join(' ').trim().split(/\s+/).length);expect(words).toBeLessThanOrEqual(70);
+  await help.locator('summary').click();await expect(help.locator('#control-help-description')).toBeVisible();await help.locator('summary').click();await help.getByRole('button',{name:'Close',exact:true}).focus();await page.keyboard.press('Tab');await expect(help.locator('summary')).toBeFocused();await page.keyboard.press('Shift+Tab');await expect(help.getByRole('button',{name:'Close',exact:true})).toBeFocused();
+  await page.keyboard.press('Shift+Tab');await expect(help.getByRole('button',{name:'Terms & Help',exact:true})).toBeFocused();await page.keyboard.press('Tab');await expect(help.getByRole('button',{name:'Close',exact:true})).toBeFocused();await page.keyboard.press('Escape');await expect(trigger).toBeFocused();
+ }
+ for(const [name,warning]of [['JSON export help',/Unencrypted/],['JSON import help',/replace workspace data/],['Paste State help',/replace data/],['Copy State help',/Unencrypted/]]){await page.getByRole('button',{name,exact:true}).click();await expect(dialog(page).locator('#control-help-warning')).toContainText(warning);await page.keyboard.press('Escape');}
+});
+test('R2: glossary returns to expanded help on every close path without stacked dialogs or data changes',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('index.html?demo=1');await page.locator('#demo-tour article').filter({hasText:'Tighten maintenance flow'}).getByRole('button',{name:'Try this demo'}).click();
+ const before=await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)));
+ await page.evaluate(()=>{window.__maxDialogs=0;new MutationObserver(()=>{window.__maxDialogs=Math.max(window.__maxDialogs,document.querySelectorAll('dialog[open]').length);}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});});
+ const trigger=page.getByRole('button',{name:'Maintenance demo help',exact:true});await trigger.click();const help=dialog(page),glossary=page.locator('#glossary-dialog');await expect(help.locator('#control-help-warning')).toBeVisible();await expect(help.locator('#control-help-note')).not.toBeVisible();await help.locator('summary').click();
+ for(const exit of ['back','escape','close','backdrop']){
+  await help.getByRole('button',{name:'Scheduled',exact:true}).click();await expect(glossary).toBeVisible();await expect(help).not.toBeVisible();await expect(page.locator('#glossary-search')).toHaveValue('Scheduled');await expect(page.locator('dialog[open]')).toHaveCount(1);
+  await page.evaluate(()=>window.renderWorkOrdersView());
+  if(exit==='back')await glossary.getByRole('button',{name:'Back to help',exact:true}).click();else if(exit==='escape')await page.keyboard.press('Escape');else if(exit==='close')await glossary.getByRole('button',{name:'Close',exact:true}).click();else await page.mouse.click(2,2);
+  await expect(help).toBeVisible();await expect(glossary).not.toBeVisible();await expect(help.locator('#control-help-details')).toHaveAttribute('open');await expect(help.getByRole('button',{name:'Scheduled',exact:true})).toBeFocused();expect(await page.evaluate(()=>document.body.style.overflow)).toBe('hidden');
+ }
+ await page.setViewportSize({width:844,height:320});await help.getByRole('button',{name:'Terms & Help',exact:true}).click();await expect(page.locator('#glossary-search')).toHaveValue('');await glossary.getByRole('button',{name:'Back to help',exact:true}).click();await expect(help).toBeVisible();await page.keyboard.press('Escape');await expect(trigger).toBeFocused();expect(await page.evaluate(()=>document.body.style.overflow)).toBe('');
+ expect(await page.evaluate(()=>window.__maxDialogs)).toBe(1);expect(await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)))).toEqual(before);
+ await page.getByRole('button',{name:'Terms & Help',exact:true}).click();await expect(glossary.getByRole('button',{name:'Back to help',exact:true})).toBeHidden();await page.keyboard.press('Escape');await expect(help).not.toBeVisible();
 });

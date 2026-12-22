@@ -52,7 +52,7 @@ export function initDemoMode() {
 // re-seeds the pristine showcase.
 export function resetDemo() {
   if (!DEMO_MODE) return;
-  if (!confirm('Reset the demo?\n\nYour edits to the demo workspace will be discarded and the original fictional data restored.')) return;
+  if (!confirm('Reset the demo?\n\nThis clears demo edits and progress and restores the original fictional data. Your real workspace stays unchanged.')) return;
   ALL_STORAGE_KEYS
     .filter(key => key.startsWith(DEMO_KEY_PREFIX)) // belt and braces: only ever demo keys
     .forEach(key => localStorage.removeItem(key));

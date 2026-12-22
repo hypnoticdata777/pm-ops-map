@@ -273,7 +273,7 @@ Keep count/filter rules pure in domain/workOrders.js and transient selection out
 
 ### Practical control help
 
-Keep explanations/examples in controlHelpData.js and read-only dialog behavior in controlHelp.js. Use known IDs and textContent; do not couple help to business actions or persist help usage. Place triggers beside actions, never inside export buttons or import labels. Test that opening/closing help triggers no export, confirmation, permission or storage mutation. Current dialog content has one interactive Close control; retain keyboard containment and focus fallback when extending it. JSON import/export and all five CSV exports are the current partial 3C coverage. CSV explanations must match the actual columns/scope, distinguish spreadsheet extracts from JSON recovery, and describe sensitive-data confirmation as conditional/session-based. Import help must not activate the file picker; keep it outside the file-input label. Focus fallback must match the active help ID after a redraw.
+Keep explanations/examples in controlHelpData.js and read-only dialog behavior in controlHelp.js. Use known IDs and textContent; do not couple help to business actions or persist help usage. Place triggers beside actions, never inside export buttons or import labels. Test that opening/closing help triggers no export, confirmation, permission or storage mutation. Help includes Close, More details and glossary controls; retain keyboard containment across visible controls and focus fallback when extending it. JSON import/export and all five CSV exports are the current partial 3C coverage. CSV explanations must match the actual columns/scope, distinguish spreadsheet extracts from JSON recovery, and describe sensitive-data confirmation as conditional/session-based. Import help must not activate the file picker; keep it outside the file-input label. Focus fallback must match the active help ID after a redraw.
 
 ### Maintenance clarity (3C-R1)
 
@@ -286,3 +286,9 @@ Keep handbook control help separate from generators: Markdown is editable text, 
 ### Clipboard help and deferred work-order feedback
 
 Keep Copy/Paste explanations separate from io.js actions. Help must not read/write the clipboard or query permissions. Clipboard access/history/sharing depend on the browser/device; only compatible PM Ops Map JSON enters the existing import review, and confirmation can replace included data. Verify no action/storage mutation from help and retain cancel/denial behavior. WO-UX-1/WO-UX-2 are future proposals, not implicit clipboard-help scope or a new R1 detour.
+
+### 3C-R2 help and reset conventions
+
+Use summary/action/warning for the brief first layer, retained description/examples/note for native More details, and only approved glossary IDs in terms. Never hide a material replacement/privacy/automation warning just to meet a word budget. Render text with textContent. Use data-help-glossary for coordinated handoff, not standalone data-glossary routing; wait for close cleanup and clear the return callback after use. Tab must reach visible summaries and links, not remain trapped on Close. Test all glossary exits and body-scroll/focus restoration.
+
+Chooser Start fresh delegates to the existing demo reset adapter, preserves confirmation, and must never clear real keys. Do not add a reset implementation or automatic preference in the tour controller. Cancel must preserve every checkpoint and edit; confirmed reset must clear resume/completion progress. No business/schema change is implied by shortening help.

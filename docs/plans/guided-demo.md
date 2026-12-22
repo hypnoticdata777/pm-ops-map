@@ -1,6 +1,6 @@
 # Guided demo implementation specification
 
-Status: phases 1–3 implemented; PR #101 and #102 merged. Operator reports successful maintenance use on iPhone, without independently recorded device/OS or exact deployed revision. Refinement 3A merged in PR #103. 3B quick filters merged in PR #104, with a subsequent successful user-reported iPhone check. Export JSON help merged in PR #105; Import JSON help merged in PR #111; CSV export help merged in PR #117; 3C-R1 maintenance clarity merged in PR #118 and is closed on the latest user-reported iPhone check; handbook help merged in #119; clipboard help is on the next review branch; other control help, 3D and the other four scenarios remain pending.
+Status: phases 1–3 implemented; PR #101 and #102 merged. Operator reports successful maintenance use on iPhone, without independently recorded device/OS or exact deployed revision. Refinement 3A merged in PR #103. 3B quick filters merged in PR #104, with a subsequent successful user-reported iPhone check. Export JSON help merged in PR #105; Import JSON help merged in PR #111; CSV export help merged in PR #117; 3C-R1 maintenance clarity merged in PR #118 and is closed on the latest user-reported iPhone check; handbook help merged in #119; clipboard help merged in #120; 3C-R2 is on the next review branch; other control help, 3D and the other four scenarios remain pending.
 Date: 2026-11-25.
 
 ## Objective and verified baseline
@@ -128,7 +128,7 @@ No external service or new package dependency is required. Remaining inputs: ref
 
 ## Phase 3 refinement checkpoint
 
-The operator's successful maintenance test led to the bounded [3A–3D usability loop](demo-usability-refinements.md). 3A strengthens identity and collapses the sticky DEMO explanation, with measured scroll clearance. Quick filters (3B) merged in PR #104, with a successful user-reported iPhone check; Export JSON help merged in PR #105 and Import JSON help merged in PR #111; CSV export help merged in PR #117; 3C-R1 maintenance clarity merged in PR #118 and is closed on the latest user-reported iPhone check; handbook help merged in #119; clipboard help is on the next review branch; other control help remains planned. Fresh combined/device validation (3D) gates the return to phase 4. No other scenarios are enabled by 3A.
+The operator's successful maintenance test led to the bounded [3A–3D usability loop](demo-usability-refinements.md). 3A strengthens identity and collapses the sticky DEMO explanation, with measured scroll clearance. Quick filters (3B) merged in PR #104, with a successful user-reported iPhone check; Export JSON help merged in PR #105 and Import JSON help merged in PR #111; CSV export help merged in PR #117; 3C-R1 maintenance clarity merged in PR #118 and is closed on the latest user-reported iPhone check; handbook help merged in #119; clipboard help merged in #120; 3C-R2 is on the next review branch; other control help remains planned. Fresh combined/device validation (3D) gates the return to phase 4. No other scenarios are enabled by 3A.
 
 On 2026-12-08, the operator reported that the hosted app header, DEMO disclosure, work-order filters and Export JSON question mark worked well on a physical iPhone, with filter screenshots supplied. Device/iOS version and exact deployed commit were not recorded. This is scoped user-reported evidence; Import JSON help, import/export recovery and the complete 3D walkthrough remain unverified on that device.
 
@@ -143,3 +143,7 @@ Handbook help merged in PR #119. The later user-reported iPhone sign-off closes 
 ## Latest user checkpoint and clipboard help
 
 The operator reported completing the R1 iPhone check and supplied goal-header/priority-label screenshots; close 3C-R1 as scoped user acceptance without inventing a device/OS version or exact commit. Handbook help merged in #119. Copy/Paste State help is the current partial 3C slice, reusing the read-only dialog and existing actions. Date-chip editing and choosing visible work-order stages are separate future proposals in [work-order usability backlog](work-order-usability-backlog.md). Remaining control help and 3D are pending; the latest screenshots do not validate clipboard recovery or all browsers.
+
+## 3C-R2 — Current bounded refinement
+
+Clipboard help merged in #120. [Shorter help and clearer demo reset](help-brevity-demo-reset.md) defines the brief/detail structure, glossary return path and chooser Start fresh using the existing confirmed reset. Resume remains the default; no demo/workspace storage format changes. Review and deployed iPhone checks are pending before closing R2. Then resume remaining 3C help, followed by 3D and the four phase-4 scenarios. WO-UX-1/WO-UX-2 remain deferred.

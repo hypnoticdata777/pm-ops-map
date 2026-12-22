@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- 3C-R2: shortened all 13 help first layers while retaining detailed explanations/examples behind More details. Related terms use the existing glossary with a return-to-help path, keyboard/focus handling and one dialog at a time. Added confirmed Start fresh to the demo chooser using the existing demo-only reset; session saving remains default. Deployed iPhone validation is pending.
+
 - Added read-only purpose/examples help beside Copy State and Paste State, covering complete JSON scope, clipboard privacy/availability and import review/replacement limits. Clipboard actions are unchanged. Recorded the user-reported R1 iPhone sign-off and deferred work-order date/view ideas.
 
 - Added read-only help beside Markdown/HTML handbook downloads and Print Handbook, with examples, draft-review/privacy limits and JSON recovery guidance. Shared help and handbook actions are unchanged.

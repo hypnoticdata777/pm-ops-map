@@ -130,3 +130,7 @@ Open all three handbook question marks in the extracted app and check draft/reco
 ### Copy/Paste State help
 
 In the extracted app, open/close both question marks with clipboard API counters and assert zero access. Preserve the existing JSON recovery journey. Source/production browser checks use deterministic clipboard mocks to cover actual Copy/Paste actions, review cancel/confirm and denied access. Do not claim native Safari clipboard or cross-device sharing was tested. The R1 iPhone sign-off is separate and does not validate clipboard help/recovery.
+
+### 3C-R2 short help and Start fresh
+
+In the extracted app, verify brief warnings stay visible while full guidance begins collapsed. Expand maintenance details, open a related glossary term, return and confirm only one dialog is open and focus is restored. After finishing the existing tour, cancel Start fresh and verify data/progress unchanged; confirm it, reload to the chooser without Resume/Review, and verify real-workspace preservation. Keep the existing dropdown reset and file-import recovery journey intact. Deployed iPhone acceptance remains separate.

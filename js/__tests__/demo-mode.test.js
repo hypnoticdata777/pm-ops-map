@@ -174,7 +174,8 @@ describe('Reset demo', () => {
     demo.seedShowcaseWorkspace();
     const before = JSON.stringify(localStorage);
     demo.resetDemo();
-    expect(confirmSpy.mock.calls[0][0]).toMatch(/edits to the demo workspace will be discarded/i);
+    expect(confirmSpy.mock.calls[0][0]).toMatch(/clears demo edits and progress/i);
+    expect(confirmSpy.mock.calls[0][0]).toMatch(/real workspace stays unchanged/i);
     expect(JSON.stringify(localStorage)).toBe(before);
     expect(storage.pageControl.reload).not.toHaveBeenCalled();
   });
