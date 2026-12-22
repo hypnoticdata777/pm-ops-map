@@ -12,8 +12,9 @@ This is the guided-demo delivery workstream, separate from the architecture phas
 |---|---|---|
 | 3A | Stronger application identity and compact sticky DEMO disclosure | Merged in PR #103; operator reports successful iPhone header/disclosure check |
 | 3B | All/Open/Unassigned/Completed work-order filters in real app and demo | Merged in PR #104; operator reports successful iPhone filter check |
-| 3C | Tap/keyboard question-mark help with purpose and examples | Partial: JSON help merged (#105, #111); CSV export help merged (#117); 3C-R1 closed on user iPhone report; handbook help merged (#119); clipboard help on review branch |
+| 3C | Tap/keyboard question-mark help with purpose and examples | Partial: JSON help merged (#105, #111); CSV export help merged (#117); 3C-R1 closed on user iPhone report; handbook help merged (#119); clipboard help merged (#120); 3C-R2 on review branch |
 | 3C-R1 | Maintenance goal header/help and visible work-order priority | Merged in #118; closed on latest user-reported iPhone check |
+| 3C-R2 | Short help, glossary return and visible demo reset | On review branch; focused deployed iPhone check pending |
 | 3D | Combined regression and fresh iPhone validation of refinements | Pending 3A–3C |
 | 4 | Operation overview, ownership, workload, operational-gap scenarios | Resume after 3D passes |
 | 5 | Cross-scenario documentation, browser and delivery review | After phase 4; publication is a separate deliberate action |
@@ -92,3 +93,7 @@ Handbook help merged in PR #119. The later user-reported iPhone sign-off closes 
 ## Latest user checkpoint and clipboard help
 
 The operator reported completing the R1 iPhone check and supplied goal-header/priority-label screenshots; close 3C-R1 as scoped user acceptance without inventing a device/OS version or exact commit. Handbook help merged in #119. Copy/Paste State help is the current partial 3C slice, reusing the read-only dialog and existing actions. Date-chip editing and choosing visible work-order stages are separate future proposals in [work-order usability backlog](work-order-usability-backlog.md). Remaining control help and 3D are pending; the latest screenshots do not validate clipboard recovery or all browsers.
+
+## Current checkpoint: 3C-R2
+
+Clipboard help merged in #120. Follow [Shorter help and clearer demo reset](help-brevity-demo-reset.md): concise first layer across all 13 existing help entries, retained More details, related terms returning to the same help, and confirmed Start fresh on the chooser. Native details and the existing glossary/reset are reused. No always-reset setting or work-order redesign. This bounded refinement returns to remaining 3C help; 3D and phase 4 remain pending.

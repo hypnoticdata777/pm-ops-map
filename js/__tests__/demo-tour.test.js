@@ -103,3 +103,8 @@ test('maintenance goal is distinct from the step; its help does not navigate or 
  const before=localStorage.getItem(DEMO_TOUR_KEY);navigate.mockClear();help.click();
  expect(localStorage.getItem(DEMO_TOUR_KEY)).toBe(before);expect(navigate).not.toHaveBeenCalled();expect(root.textContent).toContain('Step 1 of 5');
 });
+
+test('chooser Start fresh delegates to the reset adapter without advancing or clearing on cancel',()=>{
+ tour.destroy();const reset=vi.fn();tour=createDemoTour({root,enabled:true,scenarios,preferences:prefs,navigate,onStartFresh:reset});tour.start('fixture');click('Next');tour.choices();
+ const before=localStorage.getItem(DEMO_TOUR_KEY);const markup=root.innerHTML;navigate.mockClear();click('Start fresh');expect(reset).toHaveBeenCalledTimes(1);expect(navigate).not.toHaveBeenCalled();expect(localStorage.getItem(DEMO_TOUR_KEY)).toBe(before);expect(root.innerHTML).toBe(markup);
+});

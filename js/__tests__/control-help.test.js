@@ -2,15 +2,19 @@ import fs from 'node:fs';
 import { beforeEach, afterEach, test, expect, vi } from 'vitest';
 import { initControlHelp, openControlHelp, closeControlHelp } from '../controlHelp.js';
 import * as data from '../controlHelpData.js';
+import { initGlossary, openGlossary, closeGlossary } from '../glossary.js';
 const html=fs.readFileSync('index.html','utf8');let dialog,button;
 beforeEach(()=>{
  document.body.innerHTML=html.match(/<body[^>]*>([\s\S]*)<\/body>/)[1];document.body.style.overflow='';
  dialog=document.getElementById('control-help-dialog');button=document.getElementById('export-json-help');
  dialog.showModal=vi.fn(()=>dialog.setAttribute('open',''));
  dialog.close=vi.fn(()=>{dialog.removeAttribute('open');dialog.dispatchEvent(new Event('close'));});
- initControlHelp();
+ const glossary=document.getElementById('glossary-dialog');
+ glossary.showModal=vi.fn(()=>glossary.setAttribute('open',''));
+ glossary.close=vi.fn(()=>{if(!glossary.open)return;glossary.removeAttribute('open');glossary.dispatchEvent(new Event('close'));});
+ initGlossary();initControlHelp();
 });
-afterEach(()=>{closeControlHelp();vi.restoreAllMocks();});
+afterEach(()=>{closeGlossary();closeControlHelp();vi.restoreAllMocks();});
 test('scoped help entries describes the whole export and does not promise a saved backup',()=>{
  expect(data.CONTROL_HELP_ENTRIES).toHaveLength(13);const entry=data.getControlHelp('export-json');
  expect(entry.examples).toHaveLength(2);expect(entry.description).toContain('filtered');expect(entry.note).toContain('cannot confirm');expect(entry.note).toContain('unencrypted');
@@ -28,8 +32,8 @@ test('initialization is idempotent and unknown IDs do nothing',()=>{
  button.click();expect(dialog.showModal).toHaveBeenCalledTimes(1);expect(dialog.querySelectorAll('li')).toHaveLength(2);
 });
 test('catalogue text is rendered as text, not markup',()=>{
- vi.spyOn(data,'getControlHelp').mockReturnValue({id:'export-json',title:'<img src=x onerror=alert(1)>',description:'<b>test</b>',examples:['<script>bad()</script>'],note:'<a href=x>note</a>'});
- button.click();expect(dialog.querySelector('img,script,a')).toBeNull();expect(dialog.textContent).toContain('<img');
+ vi.spyOn(data,'getControlHelp').mockReturnValue({...data.CONTROL_HELP_ENTRIES[0],summary:'<svg onload=alert(1)>',action:'<b>action</b>',warning:'<em>warning</em>',title:'<img src=x onerror=alert(1)>',description:'<b>test</b>',examples:['<script>bad()</script>'],note:'<a href=x>note</a>'});
+ button.click();expect(dialog.querySelector('img,script,a,svg,b,em')).toBeNull();expect(dialog.textContent).toContain('<img');expect(dialog.textContent).toContain('<svg');expect(dialog.textContent).toContain('<em>');
 });
 test('close restores a replacement opener after toolbar redraw',()=>{
  button.click();button.remove();const replacement=document.createElement('button');replacement.dataset.controlHelp='export-json';document.body.append(replacement);
@@ -86,4 +90,29 @@ for(const {id,title,fn}of clipboardHelpCases)test(`${title} help requests no cli
  expect(dialog.querySelector('h2').textContent).toBe(title);expect(dialog.querySelectorAll('li')).toHaveLength(2);expect(dialog.textContent).toContain('clipboard');expect(action).not.toHaveBeenCalled();expect(readText).not.toHaveBeenCalled();expect(writeText).not.toHaveBeenCalled();expect(store).not.toHaveBeenCalled();expect(confirmation).not.toHaveBeenCalled();
  const replacement=trigger.cloneNode(true);trigger.replaceWith(replacement);closeControlHelp();expect(document.activeElement).toBe(replacement);
  }finally{if(old)Object.defineProperty(navigator,'clipboard',old);else delete navigator.clipboard;}
+});
+
+test('every help entry has a concise first layer and valid existing glossary links',async()=>{
+ const {GLOSSARY_ENTRIES}=await import('../glossaryData.js');
+ for(const entry of data.CONTROL_HELP_ENTRIES){
+  expect(entry.summary).toBeTruthy();expect(entry.action).toBeTruthy();expect(entry.warning).toBeTruthy();
+  expect([entry.summary,entry.action,entry.warning].join(' ').split(/\s+/).length).toBeLessThanOrEqual(70);
+  expect(entry.terms.length).toBeGreaterThan(0);expect(entry.terms.every(id=>GLOSSARY_ENTRIES.some(term=>term.id===id))).toBe(true);
+ }
+ button.click();expect(document.getElementById('control-help-details').open).toBe(false);expect(document.getElementById('control-help-warning').textContent).toContain('Unencrypted');
+ document.getElementById('control-help-details').open=true;closeControlHelp();openControlHelp('import-json',document.getElementById('import-json-help'));expect(document.getElementById('control-help-details').open).toBe(false);
+});
+
+test('glossary handoff restores the same help, disclosure, scroll and redrawn opener',()=>{
+ const old=Object.getOwnPropertyDescriptor(Element.prototype,'scrollIntoView');Object.defineProperty(Element.prototype,'scrollIntoView',{configurable:true,value:vi.fn()});
+ try{
+  button.click();expect(openGlossary('backup')).toBe(false);document.getElementById('control-help-details').open=true;dialog.scrollTop=45;
+  dialog.querySelector('[data-help-glossary="export"]').click();const glossary=document.getElementById('glossary-dialog');expect(glossary.open).toBe(true);expect(dialog.open).toBe(false);expect(document.querySelectorAll('dialog[open]')).toHaveLength(1);expect(document.getElementById('glossary-search').value).toBe('Export');
+  const replacement=button.cloneNode(true);button.replaceWith(replacement);document.getElementById('glossary-back-help').click();expect(dialog.open).toBe(true);expect(glossary.open).toBe(false);expect(document.getElementById('control-help-details').open).toBe(true);expect(dialog.scrollTop).toBe(45);expect(document.activeElement.dataset.helpGlossary).toBe('export');expect(document.body.style.overflow).toBe('hidden');
+  closeControlHelp();expect(document.activeElement).toBe(replacement);expect(document.body.style.overflow).toBe('');
+  openGlossary('backup');expect(document.getElementById('glossary-back-help').hidden).toBe(true);closeGlossary();expect(dialog.open).toBe(false);
+ }finally{if(old)Object.defineProperty(Element.prototype,'scrollIntoView',old);else delete Element.prototype.scrollIntoView;}
+});
+test('unknown related terms cannot launch a glossary or alter help state',()=>{
+ button.click();const fake=document.createElement('button');fake.dataset.helpGlossary='unknown-term';dialog.append(fake);fake.click();expect(dialog.open).toBe(true);expect(document.getElementById('glossary-dialog').open).toBe(false);
 });

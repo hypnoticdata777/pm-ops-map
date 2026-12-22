@@ -2,7 +2,7 @@
 
 The single source of truth for what has shipped, what is in progress, and what comes next. The README's [Roadmap](../README.md#roadmap) section is the short version; this is the detail. Update this file in the same PR that finishes (or re-scopes) a step.
 
-**Current checkpoint:** JSON (#105, #111), CSV (#117), 3C-R1 maintenance clarity (#118) and handbook help (#119) are merged. The latest user-reported iPhone check closes [3C-R1](plans/maintenance-demo-clarity.md). Copy/Paste State help is on `feat/clipboard-control-help` for review. Remaining control help, combined 3D validation and guided-demo phase 4 follow; future work-order date/view ideas are backlog only. Architecture Phase 1C remains in progress.
+**Current checkpoint:** Clipboard help merged in #120; 3C-R1 is closed on the scoped user iPhone report. [3C-R2: Shorter help and clearer demo reset](plans/help-brevity-demo-reset.md) is on the review branch, with deployed iPhone checks pending. Remaining 3C help, combined 3D validation and guided-demo phase 4 follow. WO-UX-1/WO-UX-2 remain backlog only. Architecture Phase 1C remains in progress.
 
 ## Status at a glance
 
@@ -160,8 +160,9 @@ Before guided-demo phase 4, complete the [phase 3 usability refinement loop](pla
 |---|---|---|
 | 3A | Stronger header, compact sticky DEMO disclosure, measured scroll clearance | Merged in PR #103; operator reports successful iPhone header/disclosure check |
 | 3B | Work-order quick filters in app and demo | Merged in PR #104; operator reports successful iPhone filter check |
-| 3C | Practical question-mark help | Partial: JSON help merged (#105, #111); CSV export help merged (#117); 3C-R1 closed on user iPhone report; handbook help merged (#119); clipboard help on review branch |
+| 3C | Practical question-mark help | Partial: JSON help merged (#105, #111); CSV export help merged (#117); 3C-R1 closed on user iPhone report; handbook help merged (#119); clipboard help merged (#120); 3C-R2 on review branch |
 | 3C-R1 | Maintenance demo clarity: three steps | Merged in #118; closed on latest user-reported iPhone check |
+| 3C-R2 | Brief help, glossary return and chooser Start fresh | On review branch; device check pending, then resume remaining 3C help |
 | 3D | Combined validation and fresh iPhone check | Pending 3A–3C |
 
 These are guided-demo subphases, not the architecture phase numbers above. The dated operator report covers header/disclosure, filters and Export JSON help; it does not establish the new Import help or full recovery behavior. Resume the four remaining scenarios only after the combined 3D gate.

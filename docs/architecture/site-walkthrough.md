@@ -208,3 +208,7 @@ The main PM Ops Map wordmark is more prominent. In demo mode a compact sticky PM
 ### Work-order quick filters
 
 Tap All, Open, Unassigned or Completed to narrow the four-column board. Button counts describe the whole workspace; columns show matching records. Unassigned overlaps Open. Empty results provide Show all. Saved edits update results without discarding the selection; reload returns to All. Tour navigation and Show example explicitly reveal the example rather than treating a filter as deletion.
+
+### Short help and fresh demo (3C-R2)
+
+Question marks begin with a short purpose, Try action and visible warning. More details retains the full explanation/examples. Related terms open the existing glossary one dialog at a time; all glossary exits return to that help before its own Close restores the question mark. The demo chooser groups Resume/Review, Start fresh and Explore freely. Start fresh uses the existing confirmed demo-only reset; canceled resets preserve the session and confirmed resets clear demo edits/progress while retaining real-workspace data.

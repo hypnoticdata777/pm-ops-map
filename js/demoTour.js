@@ -6,9 +6,9 @@ import { checkMaintenanceCondition, maintenanceTarget, maintenanceSummary, maint
 import { escapeHtml } from './utils.js';
 /** @typedef {import('./demoScenarios.js').DemoScenario} Scenario */
 /** A navigation/state adapter keeps this controller independent of app.js and business mutations.
- * @param {{root:HTMLElement, enabled?:boolean, scenarios?:Scenario[], preferences?:ReturnType<typeof createTourPreferences>, navigate:(view:string)=>void, check?:(condition:string)=>boolean, target?:(step:import('./demoScenarios.js').DemoStep)=>Element|null, summary?:()=>string, issue?:(condition:string)=>string, filtered?:()=>boolean}} options
+ * @param {{root:HTMLElement, enabled?:boolean, scenarios?:Scenario[], preferences?:ReturnType<typeof createTourPreferences>, navigate:(view:string)=>void, check?:(condition:string)=>boolean, target?:(step:import('./demoScenarios.js').DemoStep)=>Element|null, summary?:()=>string, issue?:(condition:string)=>string, filtered?:()=>boolean, onStartFresh?:()=>void}} options
  */
-export function createDemoTour({root,enabled=DEMO_MODE,scenarios=DEMO_SCENARIOS,preferences=createTourPreferences(),navigate,check=()=>false,target=step=>step.target?document.getElementById(step.target):null,summary=()=>'',issue=()=>'',filtered=()=>false}) {
+export function createDemoTour({root,enabled=DEMO_MODE,scenarios=DEMO_SCENARIOS,preferences=createTourPreferences(),navigate,check=()=>false,target=step=>step.target?document.getElementById(step.target):null,summary=()=>'',issue=()=>'',filtered=()=>false,onStartFresh=()=>{}}) {
   let mode='chooser', paused=false, navigating=false;
   /** @type {Scenario | undefined} */ let active;
   let index=0;
@@ -25,7 +25,7 @@ export function createDemoTour({root,enabled=DEMO_MODE,scenarios=DEMO_SCENARIOS,
     const resume=scenarios.find(s=>s.available && s.id===prefs.selected && prefs.checkpoints[s.id]);
     const warning=preferences.volatile?'<p role="status">This browser could not save tour progress. It may not survive a reload.</p>':'';
     if(mode==='chooser') {
-      root.innerHTML=`<h2 tabindex="-1">What would you like to try?</h2><p>Choose a goal for this fictional operation. Try the maintenance walkthrough, or explore every existing tool freely. The other guided scenarios are coming next.</p>${warning}${resume?button('resume',`${prefs.completed?.includes(resume.id)?'Review':'Resume'} ${resume.title}`):''}${button('explore','Explore freely')}<div class="demo-scenario-grid">${scenarios.map(s=>`<article><h3>${escapeHtml(s.title)}</h3><p>${escapeHtml(s.description)}</p>${s.available&&s.steps.length?button(`start:${s.id}`,'Try this demo'):'<p class="demo-coming">Coming next</p>'}</article>`).join('')}</div>`;
+      root.innerHTML=`<h2 tabindex="-1">What would you like to try?</h2><p>Try the maintenance demo or explore freely.</p>${warning}<div class="demo-chooser-actions">${resume?button('resume',`${prefs.completed?.includes(resume.id)?'Review':'Resume'} ${resume.title}`):''}${button('start-fresh','Start fresh')}${button('explore','Explore freely')}</div><div class="demo-scenario-grid">${scenarios.map(s=>`<article><h3>${escapeHtml(s.title)}</h3><p>${escapeHtml(s.description)}</p>${s.available&&s.steps.length?button(`start:${s.id}`,'Try this demo'):'<p class="demo-coming">Coming next</p>'}</article>`).join('')}</div>`;
       return;
     }
     if(mode==='explore') {
@@ -75,6 +75,7 @@ export function createDemoTour({root,enabled=DEMO_MODE,scenarios=DEMO_SCENARIOS,
     if (!(event.target instanceof Element))return;
     const b=event.target.closest('button[data-tour]');if(!(b instanceof HTMLButtonElement)||b.disabled)return;
     const action=b.dataset.tour||'';
+    if(action==='start-fresh'){onStartFresh();return;}
     if(action.startsWith('start:'))return start(action.slice(6));
     if(action==='resume'){const id=preferences.read().selected;if(id)start(id,true);return;}
     if(action==='locate'){revealDemoElement(highlighted);return;}
@@ -103,11 +104,11 @@ export function createDemoTour({root,enabled=DEMO_MODE,scenarios=DEMO_SCENARIOS,
 }
 /** @type {ReturnType<typeof createDemoTour> | undefined} */
 let tour;
-/** @param {(view:string)=>void} navigate */
-export function initDemoTour(navigate) {
+/** @param {(view:string)=>void} navigate @param {()=>void} onStartFresh */
+export function initDemoTour(navigate,onStartFresh) {
   if(!DEMO_MODE)return;
   const root=document.getElementById('demo-tour');if(!root)return;
-  tour?.destroy();tour=createDemoTour({root,navigate,check:checkMaintenanceCondition,target:maintenanceTarget,summary:maintenanceSummary,issue:maintenanceIssue,filtered:maintenanceFiltered});
+  tour?.destroy();tour=createDemoTour({root,navigate,onStartFresh,check:checkMaintenanceCondition,target:maintenanceTarget,summary:maintenanceSummary,issue:maintenanceIssue,filtered:maintenanceFiltered});
 }
 export function demoTourViewChanged(){tour?.viewChanged();}
 export function refreshDemoTour(){tour?.refresh();}

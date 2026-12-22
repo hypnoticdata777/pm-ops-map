@@ -103,3 +103,11 @@ Copy State and Paste State have separate question marks with purpose, two exampl
 The latest user-reported iPhone check closes 3C-R1, supported by goal-header and priority-label screenshots. Exact browser/OS/version/commit were not recorded, and help interaction is user-reported. New clipboard help and full recovery still need their own device checks. Future date shortcuts and stage-selection ideas are recorded in plans/work-order-usability-backlog.md and are not implemented here.
 
 [Paste State help](screenshots/24-clipboard-help.png) · [Clipboard help controls](screenshots/25-clipboard-controls.png). Phone-width Chromium captures; clipboard help/recovery still need device checks.
+
+## Short help, glossary and a fresh demo (3C-R2)
+
+Question marks show a purpose, Try action and essential warning first. More details expands the retained explanation/examples. Related terms open the existing glossary; Back to help, Close, Escape or the backdrop returns to the same help. Details stay expanded for that round trip. Closing help returns to its question mark. Standalone Terms & Help still closes to its original control.
+
+The chooser groups Resume/Review, Start fresh and Explore freely. Start fresh uses the same confirmed reset as the DEMO dropdown: cancel keeps edits/progress; confirm restores fictional records and clears demo progress, including completed-tour acknowledgements. Your real workspace stays separate. There is no automatic reset preference. New iPhone checks for this refinement remain pending; older R1 feedback does not validate it.
+
+[Brief help](screenshots/26-brief-help.png) · [More details](screenshots/27-help-details.png) · [Glossary return](screenshots/28-glossary-return.png) · [Start fresh chooser](screenshots/29-start-fresh.png). Chromium phone-width captures; R2 still needs its own deployed iPhone check.

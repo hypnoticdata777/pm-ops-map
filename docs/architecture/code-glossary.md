@@ -418,3 +418,9 @@ controlHelpData.js adds handbook-md, handbook-html and handbook-print entries; i
 ## Clipboard control help (partial 3C)
 
 controlHelpData.js adds copy-state and paste-state entries; index.html pairs each unchanged clipboard action with a sibling delegated question mark. controlHelp.js and clipboard handling in io.js remain unchanged. Help describes complete JSON scope, conditional privacy confirmation, clipboard history/sharing, denied/unavailable access and Paste’s review/replacement boundaries. No clipboard or permissions API is called by help.
+
+## 3C-R2 lifecycle
+
+controlHelpData.js retains description/examples/note and adds summary/action/warning/terms. index.html uses native details for long guidance and limits aria-describedby to the brief content. controlHelp.js owns data-help-glossary buttons and a close-event handoff; glossary.js accepts an optional one-shot onReturn hook and exposes Back to help only for that context. No dialog stacking or stored search/disclosure history. Focus and body scroll lock are restored before opening the next dialog; closing the glossary returns to the same entry/disclosure/scroll and closing help restores its original/redrawn opener.
+
+demoTour.js receives onStartFresh as an adapter; app.js supplies resetDemo from demo.js. The chooser does not duplicate reset/storage logic. Confirmation text mentions edits/progress and real-workspace isolation; namespaced removal/reload remains unchanged. Default session saving and the dropdown reset are retained.

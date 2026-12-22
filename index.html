@@ -622,15 +622,23 @@
 <div id="save-toast" class="save-toast"></div>
 <!-- Must stay type="module": GitHub Pages serves source files directly, and
      js/app.js uses browser-native ES module imports. -->
-<dialog id="control-help-dialog" class="control-help-dialog" aria-labelledby="control-help-title" aria-describedby="control-help-description control-help-note">
+<dialog id="control-help-dialog" class="control-help-dialog" aria-labelledby="control-help-title" aria-describedby="control-help-summary control-help-action control-help-warning">
   <div class="control-help-header"><h2 id="control-help-title">Control help</h2><button type="button" class="btn btn-secondary" id="control-help-close" autofocus>Close</button></div>
-  <p id="control-help-description"></p>
-  <h3>Common uses</h3>
-  <ul id="control-help-examples"></ul>
-  <p id="control-help-note" class="control-help-note"></p>
+  <p id="control-help-summary"></p>
+  <p><strong>Try:</strong> <span id="control-help-action"></span></p>
+  <p id="control-help-warning" class="control-help-note"></p>
+  <details id="control-help-details" class="control-help-details">
+    <summary>More details</summary>
+    <p id="control-help-description"></p>
+    <h3>Examples</h3>
+    <ul id="control-help-examples"></ul>
+    <p id="control-help-note"></p>
+  </details>
+  <div class="control-help-terms"><span>Related terms</span><div id="control-help-terms"></div><button type="button" class="btn btn-secondary" data-help-glossary="" aria-haspopup="dialog">Terms &amp; Help</button></div>
 </dialog>
 
 <dialog id="glossary-dialog" class="glossary-dialog" aria-labelledby="glossary-title" aria-describedby="glossary-description">
+  <button type="button" class="btn btn-secondary" id="glossary-back-help" hidden>Back to help</button>
   <div class="glossary-header"><h2 id="glossary-title">Terms &amp; Help</h2><button type="button" class="btn btn-secondary" id="glossary-close">Close</button></div>
   <p id="glossary-description">Plain-language definitions for PM Ops Map. These explain app behavior, not legal requirements.</p>
   <div class="glossary-filters">
