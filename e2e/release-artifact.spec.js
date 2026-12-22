@@ -99,6 +99,12 @@ test('JSON export and import recover the saved operating data after a reset',asy
     await expect(page.locator('#control-help-dialog')).toContainText('JSON export/import for recovery');
     await page.locator('#control-help-dialog').getByRole('button',{name:'Close',exact:true}).click();
   }
+  await page.evaluate(()=>{window.__offlineClipboardCalls=0;Object.defineProperty(navigator,'clipboard',{configurable:true,value:{readText:async()=>{window.__offlineClipboardCalls++;return '';},writeText:async()=>{window.__offlineClipboardCalls++;}}});});
+  for(const label of ['Copy State help','Paste State help']){
+    await page.getByRole('button',{name:label,exact:true}).click();await expect(page.locator('#control-help-dialog')).toContainText('clipboard');
+    await page.locator('#control-help-dialog').getByRole('button',{name:'Close',exact:true}).click();
+  }
+  expect(await page.evaluate(()=>window.__offlineClipboardCalls)).toBe(0);
   expect(helpDownloads).toBe(0);page.removeListener('download',recordHelpDownload);
   const downloadPromise=page.waitForEvent('download');
   await page.locator('.stats-actions').getByRole('button',{name:/Export JSON/}).click();

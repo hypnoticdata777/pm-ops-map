@@ -414,3 +414,7 @@ controlHelpData.js owns a known-ID catalogue of purpose, examples and limits; JS
 ## Handbook control help (partial 3C)
 
 controlHelpData.js adds handbook-md, handbook-html and handbook-print entries; index.html pairs each existing action with a sibling delegated help button. The existing controlHelp.js dialog and CSS are reused. handbook.js remains the source of truth for generated snapshots, conditional privacy confirmation, downloads and popup/print behavior; no generator or printing implementation changes are included.
+
+## Clipboard control help (partial 3C)
+
+controlHelpData.js adds copy-state and paste-state entries; index.html pairs each unchanged clipboard action with a sibling delegated question mark. controlHelp.js and clipboard handling in io.js remain unchanged. Help describes complete JSON scope, conditional privacy confirmation, clipboard history/sharing, denied/unavailable access and Paste’s review/replacement boundaries. No clipboard or permissions API is called by help.

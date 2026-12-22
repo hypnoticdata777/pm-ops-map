@@ -2,7 +2,7 @@
 
 The single source of truth for what has shipped, what is in progress, and what comes next. The README's [Roadmap](../README.md#roadmap) section is the short version; this is the detail. Update this file in the same PR that finishes (or re-scopes) a step.
 
-**Current checkpoint:** JSON help (#105, #111), CSV help (#117) and [3C-R1 maintenance clarity](plans/maintenance-demo-clarity.md) (#118) are merged. R1’s focused iPhone check remains open. Handbook help is implemented on `feat/handbook-control-help` for review; remaining control help, combined 3D validation and guided-demo phase 4 follow. Architecture Phase 1C remains in progress.
+**Current checkpoint:** JSON (#105, #111), CSV (#117), 3C-R1 maintenance clarity (#118) and handbook help (#119) are merged. The latest user-reported iPhone check closes [3C-R1](plans/maintenance-demo-clarity.md). Copy/Paste State help is on `feat/clipboard-control-help` for review. Remaining control help, combined 3D validation and guided-demo phase 4 follow; future work-order date/view ideas are backlog only. Architecture Phase 1C remains in progress.
 
 ## Status at a glance
 
@@ -160,12 +160,16 @@ Before guided-demo phase 4, complete the [phase 3 usability refinement loop](pla
 |---|---|---|
 | 3A | Stronger header, compact sticky DEMO disclosure, measured scroll clearance | Merged in PR #103; operator reports successful iPhone header/disclosure check |
 | 3B | Work-order quick filters in app and demo | Merged in PR #104; operator reports successful iPhone filter check |
-| 3C | Practical question-mark help | Partial: JSON help merged (#105, #111); CSV export help merged (#117); 3C-R1 merged (#118), iPhone check pending; handbook help on review branch |
-| 3C-R1 | Maintenance demo clarity: three steps | Merged in PR #118; focused device check pending; handbook help preparation resumed |
+| 3C | Practical question-mark help | Partial: JSON help merged (#105, #111); CSV export help merged (#117); 3C-R1 closed on user iPhone report; handbook help merged (#119); clipboard help on review branch |
+| 3C-R1 | Maintenance demo clarity: three steps | Merged in #118; closed on latest user-reported iPhone check |
 | 3D | Combined validation and fresh iPhone check | Pending 3A–3C |
 
 These are guided-demo subphases, not the architecture phase numbers above. The dated operator report covers header/disclosure, filters and Export JSON help; it does not establish the new Import help or full recovery behavior. Resume the four remaining scenarios only after the combined 3D gate.
 
 ## Handbook-help checkpoint (partial 3C)
 
-PR #118 is merged; keep its focused deployed iPhone check open. The operator requested branch cleanup and resuming the next 3C work: help for Handbook .md, Handbook .html and Print Handbook. Reuse the existing read-only dialog/styles, explain editable Markdown versus an HTML snapshot versus a browser print request, and include review/privacy/recovery limits. PDF availability is browser-dependent, not a guaranteed app download. No handbook generator or printing behavior changes are included. Remaining clipboard/sync/audit/backups/alerts/reset help and 3D are pending. The verified merged-branch cleanup is recorded in [branch cleanup](branch-cleanup.md).
+Handbook help merged in PR #119. The later user-reported iPhone sign-off closes 3C-R1 (#118). The operator requested branch cleanup and handbook help for Handbook .md, Handbook .html and Print Handbook. Reuse the existing read-only dialog/styles, explain editable Markdown versus an HTML snapshot versus a browser print request, and include review/privacy/recovery limits. PDF availability is browser-dependent, not a guaranteed app download. No handbook generator or printing behavior changes were included. Clipboard help is the current review slice; remaining sync/audit/backups/alerts/reset help and 3D are pending. The verified merged-branch cleanup is recorded in [branch cleanup](branch-cleanup.md).
+
+## Clipboard-help checkpoint (partial 3C)
+
+Copy State and Paste State question marks explain complete-workspace JSON transfer, clipboard history/sharing and unavailable/denied access. Paste opens the existing import review and applies only after confirmation; included data can replace current data. Help itself must not read/write the clipboard, query permissions, import, confirm or persist anything. Existing clipboard actions are unchanged. The operator’s two new work-order ideas are logged in [usability backlog](plans/work-order-usability-backlog.md); no date shortcut or board-view redesign is included.

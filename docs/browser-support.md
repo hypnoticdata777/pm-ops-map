@@ -47,8 +47,14 @@ Automated checks cover all five question marks in real/demo modes, unchanged sto
 
 ## 3C-R1 goal help and labeled priority
 
-Automated coverage exercises the separated maintenance goal/step structure, read-only help without tour/storage mutation, keyboard focus after a redraw, phone/short-landscape containment, sticky-banner clearance, completed-card priorities and real work orders retaining labels through all stages/reload. The extracted-package maintenance journey opens this help and verifies the completed example’s Medium priority label. No physical iPhone result is recorded for the new header/help/badges; obtain a focused check after deployment.
+Automated coverage exercises the separated maintenance goal/step structure, read-only help without tour/storage mutation, keyboard focus after a redraw, phone/short-landscape containment, sticky-banner clearance, completed-card priorities and real work orders retaining labels through all stages/reload. The extracted-package maintenance journey opens this help and verifies the completed example’s Medium priority label. The later scoped user-reported iPhone sign-off below closes the R1 header/help/badge check.
 
 ## Handbook help (partial 3C)
 
-Automated checks cover all three explanations in real/demo modes, keyboard closing/focus, phone/short-landscape layout and no download/popup/confirmation/storage changes from help. Existing Markdown/HTML downloads are checked. The print test observes a new window and intercepts its print call; it does not validate an OS print dialog, physical printer or iPhone PDF integration. New handbook help and the merged R1 goal/priority change still require focused deployed iPhone checks.
+Automated checks cover all three explanations in real/demo modes, keyboard closing/focus, phone/short-landscape layout and no download/popup/confirmation/storage changes from help. Existing Markdown/HTML downloads are checked. The print test observes a new window and intercepts its print call; it does not validate an OS print dialog, physical printer or iPhone PDF integration. Handbook help still needs its own physical iPhone check; the later R1 sign-off below is limited to the goal/help/priority change.
+
+## Latest R1 device sign-off and clipboard-help scope
+
+The operator replied to the R1 checklist that iPhone testing was complete and supplied screenshots of the separate maintenance goal and visible Low/Medium priority labels, including completed records. Accept this as the scoped user-reported R1 goal/help/priority sign-off. The help opening/closing was not independently observed; device/iOS/browser version and exact deployed commit are unknown. Close R1, not all 3C/3D or general Safari compatibility.
+
+Clipboard-help automation checks real/demo modes, keyboard/focus and short landscape, no clipboard read/write/permission query/confirmation/storage changes from help, and existing copy/paste review/cancel/confirm plus denied-access behavior using deterministic mocks. These checks do not prove actual OS clipboard sharing, Safari prompts or cross-device transfer. New clipboard/handbook help and full recovery remain separate device checks.

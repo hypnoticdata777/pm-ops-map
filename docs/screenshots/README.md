@@ -1,5 +1,7 @@
 # Screenshot provenance
 
+- `24-clipboard-help.png` and `25-clipboard-controls.png`: partial 3C Copy/Paste State help on `feat/clipboard-control-help`, based on master `b2f096e`, captured at 390 × 844 in Chromium. Show Paste State guidance and both clipboard question marks. The user-reported R1 iPhone sign-off is separate; no native clipboard, cross-device transfer or physical iPhone result is claimed for this new help.
+
 - `22-handbook-help.png` and `23-handbook-controls.png`: partial 3C handbook help on `feat/handbook-control-help`, based on master `c181614`, captured at 390 × 844 in Chromium. Show Print Handbook help and all three handbook question marks. Desktop and short-landscape layouts were inspected separately. Physical iPhone help/printing/PDF validation remains pending.
 
 - `19-maintenance-goal.png`, `20-maintenance-overview-help.png` and `21-work-order-priority.png`: 3C-R1 on `feat/maintenance-demo-clarity`, based on master `7359b59` plus planning commit `93cff73`, captured at 390 × 844 in Chromium. Show the separated goal, shared overview help and completed Medium priority card. Desktop and short-landscape checks are separate automated evidence; no physical iPhone result is claimed for this revision.

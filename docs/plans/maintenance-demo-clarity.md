@@ -1,6 +1,6 @@
 # 3C-R1: Maintenance demo clarity
 
-Status: implementation merged in PR #118. Automated verification is recorded there. Focused deployed iPhone validation remains pending, so 3C-R1 is not closed. At the operator’s request, handbook help preparation resumes in 3C while this device check stays open.
+Status: closed on the latest user-reported physical iPhone check after merge in PR #118. Automated verification is recorded in #118. The operator replied to the focused checklist that testing was complete and supplied goal-header and priority-label screenshots. Exact device/iOS/browser version and deployed commit were not recorded. This is scoped user acceptance, not general browser certification.
 
 ## Location and naming
 
@@ -51,8 +51,8 @@ Implementation files: `js/views/workorders.js` for the labeled card badge, `css/
 - [x] Extend the existing verification suites, including the extracted-package maintenance journey. Run all repository-required type, glossary, unit, browser, server, audit, production and clean-artifact gates before pushing; record results in the implementation PR.
 - [x] Update README, demo guide, browser support, code glossary, changelog and release/contributor guidance where affected; update this checklist, usability plan, guided-demo spec and ROADMAP in the same implementation PR. Record screenshot revision and viewport.
 - [x] Complete review/merge of one implementation PR for both visual changes; do not mark all 3C complete.
-- [ ] After merge/deployment, request a focused iPhone check of goal/help and priority labels. Keep source, production and real-device results distinct.
-- [x] Return to 3C handbook help preparation at the operator’s request; keep the R1 device check open. Do not start CSV-import work or the four remaining scenarios as part of this refinement.
+- [x] Focused iPhone check: user reported testing complete after the goal/help/priority checklist and supplied goal-header/priority screenshots. The help interaction was user-reported, not independently observed. Keep this distinct from automated browser evidence.
+- [x] Return to 3C handbook help preparation at the operator’s request; R1 now has user-reported device sign-off. Do not start CSV-import work or the four remaining scenarios as part of this refinement.
 
 Verification suites: `js/__tests__/demo-tour.test.js`, `js/__tests__/maintenance-demo.test.js`, `js/__tests__/control-help.test.js`, existing work-order/characterization tests, `e2e/maintenance-demo.spec.js`, `e2e/demo-orientation.spec.js`, `e2e/control-help.spec.js`, and `e2e/release-artifact.spec.js` as applicable. Add cases to existing suites rather than duplicating them.
 
@@ -66,4 +66,8 @@ The separate goal header and text priority badge take additional screen space. K
 
 Branch: `feat/maintenance-demo-clarity`, based on master `7359b59` and planning commit `93cff73`. The goal/help and priority-label changes are implemented. Automated coverage includes both a read-only help check after a tour redraw and real records retaining priority through all stages/reload. Safety mutations are rejected. Only 26 workOrdersView HTML hashes changed in the characterization baseline; model/persistence expectations are unchanged. Phone/desktop screenshots are recorded in docs/screenshots/README.md. The implementation PR carries final gate counts and clean-artifact provenance.
 
-PR #118 is merged. Open item: focused deployed iPhone check of the goal/help and labeled priorities. Record that before closing 3C-R1. Handbook help is now being prepared at the operator’s request without claiming the R1 device check passed. Other control help, combined 3D validation and phase 4 remain pending.
+PR #118 is merged and its focused user-reported iPhone check closes 3C-R1. Handbook help merged in #119. Copy/Paste State help is the current partial 3C slice; remaining help, combined 3D validation and phase 4 remain pending. Future date-chip and board-view ideas are tracked separately in work-order-usability-backlog.md.
+
+## Latest iPhone sign-off
+
+The operator reported completing the focused check and supplied screenshots showing the separate Tighten maintenance flow goal box and readable Low/Medium priority badges, including completed cards. Accept the reported goal-help test without claiming independent observation of its opening/closing behavior. Close 3C-R1. New clipboard help, handbook help, clipboard/file recovery and the complete 3D walkthrough are not established by this evidence. Later date-editing and view-selection suggestions are captured in [work-order usability backlog](work-order-usability-backlog.md), not implemented here.

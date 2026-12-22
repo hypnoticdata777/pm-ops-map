@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Added read-only purpose/examples help beside Copy State and Paste State, covering complete JSON scope, clipboard privacy/availability and import review/replacement limits. Clipboard actions are unchanged. Recorded the user-reported R1 iPhone sign-off and deferred work-order date/view ideas.
+
 - Added read-only help beside Markdown/HTML handbook downloads and Print Handbook, with examples, draft-review/privacy limits and JSON recovery guidance. Shared help and handbook actions are unchanged.
 
 - 3C-R1: separated the maintenance demo goal into a shaded header with read-only purpose/examples help. Work-order cards now label High/Medium/Low priority beside the color, including completed cards in both real/demo modes. Priority data, tour conditions and imports are unchanged. Focused deployed iPhone validation remains pending before closing this refinement.
