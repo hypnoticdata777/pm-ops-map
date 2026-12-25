@@ -16,7 +16,7 @@ beforeEach(()=>{
 });
 afterEach(()=>{closeGlossary();closeControlHelp();vi.restoreAllMocks();});
 test('scoped help entries describes the whole export and does not promise a saved backup',()=>{
- expect(data.CONTROL_HELP_ENTRIES).toHaveLength(13);const entry=data.getControlHelp('export-json');
+ expect(data.CONTROL_HELP_ENTRIES).toHaveLength(14);const entry=data.getControlHelp('export-json');
  expect(entry.examples).toHaveLength(2);expect(entry.description).toContain('filtered');expect(entry.note).toContain('cannot confirm');expect(entry.note).toContain('unencrypted');
  expect(data.getControlHelp('unknown')).toBeUndefined();
 });
@@ -115,4 +115,16 @@ test('glossary handoff restores the same help, disclosure, scroll and redrawn op
 });
 test('unknown related terms cannot launch a glossary or alter help state',()=>{
  button.click();const fake=document.createElement('button');fake.dataset.helpGlossary='unknown-term';dialog.append(fake);fake.click();expect(dialog.open).toBe(true);expect(document.getElementById('glossary-dialog').open).toBe(false);
+});
+test('Team Sync help is separate from connection and persists nothing',()=>{
+ const connect=vi.fn();window.openSyncModal=connect;
+ const fetchSpy=vi.spyOn(globalThis,'fetch');const store=vi.spyOn(Storage.prototype,'setItem');
+ const trigger=document.getElementById('team-sync-help');expect(trigger).not.toBeNull();
+ trigger.click();expect(dialog.open).toBe(true);
+ expect(document.getElementById('control-help-warning').textContent).toContain('saved unencrypted');
+ expect(document.getElementById('control-help-description').textContent).toContain('automatically');
+ expect(document.getElementById('control-help-note').textContent).toContain('does not delete the server copy');
+ expect(trigger.closest('button[onclick]')).toBeNull();
+ expect(connect).not.toHaveBeenCalled();expect(fetchSpy).not.toHaveBeenCalled();expect(store).not.toHaveBeenCalled();
+ closeControlHelp();expect(document.activeElement).toBe(trigger);
 });

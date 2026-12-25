@@ -123,6 +123,7 @@ describe('banner and page chrome', () => {
     expect(document.body.classList.contains('demo-mode')).toBe(true);
     expect(document.title).toMatch(/Demo/);
     expect(document.getElementById('sync-status-pill').hidden).toBe(true);
+    expect(document.getElementById('sync-controls').hidden).toBe(true);
   });
 
   test('the banner has no way to dismiss it', async () => {
@@ -143,6 +144,7 @@ describe('banner and page chrome', () => {
     expect(document.body.classList.contains('demo-mode')).toBe(false);
     expect(document.title).toBe('PM Ops Map');
     expect(document.getElementById('sync-status-pill').hidden).toBe(false);
+    expect(document.getElementById('sync-controls').hidden).toBe(false);
   });
 });
 

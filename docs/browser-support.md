@@ -61,4 +61,8 @@ Clipboard-help automation checks real/demo modes, keyboard/focus and short lands
 
 ## 3C-R2 short help and chooser reset
 
-Automated coverage checks visible critical warnings, collapsed/expanded details, keyboard access to all help controls, related terms and all glossary return paths, exactly one open dialog, focus after redraw and unchanged workspace data. Chooser coverage cancels then confirms Start fresh after a saved assignment, clears resume, restores the fictional assignee and preserves real keys. Extracted-artifact coverage repeats glossary navigation and reset after tour completion. Physical iPhone checks of these R2 changes are pending; earlier R1 sign-off remains scoped to that change.
+Automated coverage checks visible critical warnings, collapsed/expanded details, keyboard access to all help controls, related terms and all glossary return paths, exactly one open dialog, focus after redraw and unchanged workspace data. Chooser coverage cancels then confirms Start fresh after a saved assignment, clears resume, restores the fictional assignee and preserves real keys. Extracted-artifact coverage repeats glossary navigation and reset after tour completion. The operator subsequently reported all eight focused R2 checks passed on a live iPhone 17 Pro Max. OS version and exact deployed revision were not supplied; this does not establish native clipboard recovery, live Team Sync or the combined 3D gate.
+
+## Team Sync help
+
+Source and production checks cover read-only help, glossary return, narrow/short-landscape layout, the existing setup entry and demo hiding. Extracted-file coverage opens the new help without network access. No live server connection is required or newly claimed. This help needs its own deployed iPhone check.

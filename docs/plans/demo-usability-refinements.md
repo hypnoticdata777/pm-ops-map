@@ -12,9 +12,9 @@ This is the guided-demo delivery workstream, separate from the architecture phas
 |---|---|---|
 | 3A | Stronger application identity and compact sticky DEMO disclosure | Merged in PR #103; operator reports successful iPhone header/disclosure check |
 | 3B | All/Open/Unassigned/Completed work-order filters in real app and demo | Merged in PR #104; operator reports successful iPhone filter check |
-| 3C | Tap/keyboard question-mark help with purpose and examples | Partial: JSON help merged (#105, #111); CSV export help merged (#117); 3C-R1 closed on user iPhone report; handbook help merged (#119); clipboard help merged (#120); 3C-R2 on review branch |
+| 3C | Tap/keyboard question-mark help with purpose and examples | Partial: JSON help merged (#105, #111); CSV export help merged (#117); 3C-R1 closed on user iPhone report; handbook help merged (#119); clipboard help merged (#120); 3C-R2 closed on scoped user-reported 8/8 iPhone 17 Pro Max checks; Team Sync help on review branch |
 | 3C-R1 | Maintenance goal header/help and visible work-order priority | Merged in #118; closed on latest user-reported iPhone check |
-| 3C-R2 | Short help, glossary return and visible demo reset | On review branch; focused deployed iPhone check pending |
+| 3C-R2 | Short help, glossary return and visible demo reset | Merged in #121; closed on scoped user-reported 8/8 iPhone 17 Pro Max checks |
 | 3D | Combined regression and fresh iPhone validation of refinements | Pending 3A–3C |
 | 4 | Operation overview, ownership, workload, operational-gap scenarios | Resume after 3D passes |
 | 5 | Cross-scenario documentation, browser and delivery review | After phase 4; publication is a separate deliberate action |
@@ -88,12 +88,16 @@ PR #117 is merged. New iPhone feedback identifies unclear separation between the
 
 ## Handbook-help checkpoint (partial 3C)
 
-Handbook help merged in PR #119. The later user-reported iPhone sign-off closes 3C-R1 (#118). The operator requested branch cleanup and handbook help for Handbook .md, Handbook .html and Print Handbook. Reuse the existing read-only dialog/styles, explain editable Markdown versus an HTML snapshot versus a browser print request, and include review/privacy/recovery limits. PDF availability is browser-dependent, not a guaranteed app download. No handbook generator or printing behavior changes were included. Clipboard help is the current review slice; remaining sync/audit/backups/alerts/reset help and 3D are pending. The verified merged-branch cleanup is recorded in [branch cleanup](../branch-cleanup.md).
+Handbook help merged in PR #119. The later user-reported iPhone sign-off closes 3C-R1 (#118). The operator requested branch cleanup and handbook help for Handbook .md, Handbook .html and Print Handbook. Reuse the existing read-only dialog/styles, explain editable Markdown versus an HTML snapshot versus a browser print request, and include review/privacy/recovery limits. PDF availability is browser-dependent, not a guaranteed app download. No handbook generator or printing behavior changes were included. Clipboard help merged in #120. Team Sync help is the current review slice; audit/backups/alerts/reset help and 3D remain pending. The verified merged-branch cleanup is recorded in [branch cleanup](../branch-cleanup.md).
 
 ## Latest user checkpoint and clipboard help
 
-The operator reported completing the R1 iPhone check and supplied goal-header/priority-label screenshots; close 3C-R1 as scoped user acceptance without inventing a device/OS version or exact commit. Handbook help merged in #119. Copy/Paste State help is the current partial 3C slice, reusing the read-only dialog and existing actions. Date-chip editing and choosing visible work-order stages are separate future proposals in [work-order usability backlog](work-order-usability-backlog.md). Remaining control help and 3D are pending; the latest screenshots do not validate clipboard recovery or all browsers.
+The operator reported completing the R1 iPhone check and supplied goal-header/priority-label screenshots; close 3C-R1 as scoped user acceptance without inventing a device/OS version or exact commit. Handbook help merged in #119. Copy/Paste State help merged in #120 as a partial 3C slice, reusing the read-only dialog and existing actions. Date-chip editing and choosing visible work-order stages are separate future proposals in [work-order usability backlog](work-order-usability-backlog.md). Remaining control help and 3D are pending; the latest screenshots do not validate clipboard recovery or all browsers.
 
-## Current checkpoint: 3C-R2
+## Completed refinement: 3C-R2
 
-Clipboard help merged in #120. Follow [Shorter help and clearer demo reset](help-brevity-demo-reset.md): concise first layer across all 13 existing help entries, retained More details, related terms returning to the same help, and confirmed Start fresh on the chooser. Native details and the existing glossary/reset are reused. No always-reset setting or work-order redesign. This bounded refinement returns to remaining 3C help; 3D and phase 4 remain pending.
+Clipboard help merged in #120. R2 merged in #121 and closed on scoped user-reported 8/8 live iPhone 17 Pro Max checks. [Shorter help and clearer demo reset](help-brevity-demo-reset.md) added a concise first layer across the 13 help entries present at that time, retained More details, related terms returning to the same help, and confirmed Start fresh on the chooser. Native details and the existing glossary/reset are reused. No always-reset setting or work-order redesign. This bounded refinement returns to remaining 3C help; 3D and phase 4 remain pending.
+
+## Team Sync help checkpoint (partial 3C)
+
+Read-only toolbar help uses the existing brief/detail dialog and approved Team Sync/Workspace terms. The fictional demo hides the entire control pair. Guidance covers the self-hosted beta, automatic incoming updates, whole-workspace conflicts, shared access, HTTPS, locally unencrypted passphrase storage and disconnect/backup limits. Connection behavior is unchanged. See [Team Sync help](team-sync-help.md). R2’s eight user-reported live iPhone 17 Pro Max checks cover brief help, details, glossary return, closing without advancement, saved resume, reset cancellation, confirmed reset and phone usability. They do not validate this new Team Sync help or complete 3D. No OS version or exact deployed commit was supplied.

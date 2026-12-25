@@ -44,6 +44,8 @@ export function initDemoMode() {
   const banner = document.getElementById('demo-banner');
   if (banner) banner.hidden = false;
   initDemoLayout();
+  const syncControls = document.getElementById('sync-controls');
+  if (syncControls) syncControls.hidden = true;
   const syncButton = document.getElementById('sync-status-pill');
   if (syncButton) syncButton.hidden = true;
 }
