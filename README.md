@@ -118,6 +118,10 @@ Question-mark help now starts with a short purpose, a Try action and an essentia
 
 On the demo chooser, **Start fresh** sits with Resume/Review and Explore freely. It asks before clearing demo edits and progress and restoring the fictional data. Cancel keeps your session; your real workspace is preserved. The DEMO dropdown reset remains available, and session saving stays the default.
 
+## Team Sync help
+
+Tap **?** beside Team Sync in your real workspace for setup guidance and sharing/privacy limits. **More details** explains automatic updates, conflicts and disconnecting. Related terms open the existing glossary and return to the same help. Reading help does not connect to a server. Team Sync remains an optional self-hosted beta for a small, trusted team; it is unavailable in the fictional demo.
+
 ## Copy State and Paste State help
 
 Tap **?** beside either clipboard control for its purpose and examples. Copy State places the full workspace as unencrypted JSON text on this device’s clipboard; device history/sharing can keep copies. Transfer the text using a method you trust. Paste State reads compatible workspace JSON and opens an import review; confirming can replace included data. Export a separate JSON copy first if you want to retain your current workspace. Browser clipboard access can be unavailable or denied; JSON export/import is the file-based alternative. Reading help does not access the clipboard or request permission.
