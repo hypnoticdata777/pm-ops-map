@@ -88,7 +88,7 @@ Work-order cards label High/Medium/Low priority as text beside the decorative co
 
 PR #118 is merged and the latest user-reported iPhone check closes 3C-R1. Handbook help merged in #119; Copy/Paste State help is now the partial 3C slice. 3D remains the final combined walkthrough.
 
-[Maintenance goal](screenshots/19-maintenance-goal.png) · [Overview help](screenshots/20-maintenance-overview-help.png) · [Completed priority label](screenshots/21-work-order-priority.png). Phone-width Chromium captures; deployed iPhone testing remains pending.
+[Maintenance goal](screenshots/19-maintenance-goal.png) · [Overview help](screenshots/20-maintenance-overview-help.png) · [Completed priority label](screenshots/21-work-order-priority.png). Phone-width Chromium captures; the separate scoped user iPhone report subsequently closed 3C-R1.
 
 ## Handbook question marks
 
@@ -108,6 +108,10 @@ The latest user-reported iPhone check closes 3C-R1, supported by goal-header and
 
 Question marks show a purpose, Try action and essential warning first. More details expands the retained explanation/examples. Related terms open the existing glossary; Back to help, Close, Escape or the backdrop returns to the same help. Details stay expanded for that round trip. Closing help returns to its question mark. Standalone Terms & Help still closes to its original control.
 
-The chooser groups Resume/Review, Start fresh and Explore freely. Start fresh uses the same confirmed reset as the DEMO dropdown: cancel keeps edits/progress; confirm restores fictional records and clears demo progress, including completed-tour acknowledgements. Your real workspace stays separate. There is no automatic reset preference. New iPhone checks for this refinement remain pending; older R1 feedback does not validate it.
+The chooser groups Resume/Review, Start fresh and Explore freely. Start fresh uses the same confirmed reset as the DEMO dropdown: cancel keeps edits/progress; confirm restores fictional records and clears demo progress, including completed-tour acknowledgements. Your real workspace stays separate. There is no automatic reset preference. The operator reported all eight focused R2 checks passed on a live iPhone 17 Pro Max; OS version and exact deployed revision were not supplied.
 
-[Brief help](screenshots/26-brief-help.png) · [More details](screenshots/27-help-details.png) · [Glossary return](screenshots/28-glossary-return.png) · [Start fresh chooser](screenshots/29-start-fresh.png). Chromium phone-width captures; R2 still needs its own deployed iPhone check.
+[Brief help](screenshots/26-brief-help.png) · [More details](screenshots/27-help-details.png) · [Glossary return](screenshots/28-glossary-return.png) · [Start fresh chooser](screenshots/29-start-fresh.png). Chromium phone-width captures; the operator subsequently reported all eight focused R2 checks passed on a live iPhone 17 Pro Max; OS and exact deployed revision were not supplied.
+
+## Team Sync help (real workspace only)
+
+The real workspace has a question mark beside Team Sync. It explains the optional self-hosted beta and its data-sharing limits. Both the action and its help remain hidden in this fictional demo. This is another partial 3C slice; combined 3D and the other four scenarios remain pending.

@@ -4,6 +4,23 @@
 /** @type {ReadonlyArray<ControlHelpEntry>} */
 export const CONTROL_HELP_ENTRIES = Object.freeze([
   {
+    "id": "team-sync",
+    "title": "Team Sync · beta",
+    "summary": "Share a workspace with a small, trusted team through a server you run.",
+    "action": "Enter the server URL, workspace name and passphrase, then choose Connect.",
+    "warning": "Your workspace goes to that server. Anyone with those credentials can read and change it. Use HTTPS; the passphrase is saved unencrypted in this browser.",
+    "description": "Team Sync connects this browser to a shared workspace on your server. After connection, newer server data can update this browser automatically. Conflicting workspace versions require review; changes are not merged field by field.",
+    "examples": [
+      "Share repair updates with a small, trusted team.",
+      "Connect another browser to the same server workspace."
+    ],
+    "note": "There are no individual accounts or permissions. Disconnecting keeps this browser’s data and does not delete the server copy. Keep a separate JSON backup.",
+    "terms": [
+      "team-sync",
+      "workspace"
+    ]
+  },
+  {
     "id": "export-json",
     "title": "Export JSON",
     "description": "Download a complete copy of your workspace, even when the board is filtered.",

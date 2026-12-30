@@ -5219,6 +5219,7 @@ button.wo-stat-pill:focus-visible { outline: 3px solid #1976d2; outline-offset: 
 .wo-filter-empty .btn { min-height: 44px; }
 
 /* Practical help stays adjacent to its action without becoming part of that action. */
+.control-help-pair[hidden] { display: none; }
 .control-help-pair { display: inline-flex; align-items: center; gap: 4px; }
 .control-help-pair .btn, .control-help-button { min-height: 44px; }
 .control-help-button { min-width: 44px; border: 1px solid #9eb4c2; border-radius: 50%; background: #f0f7fa; color: #284252; font-size: 18px; font-weight: 800; cursor: pointer; }

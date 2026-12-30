@@ -134,3 +134,7 @@ In the extracted app, open/close both question marks with clipboard API counters
 ### 3C-R2 short help and Start fresh
 
 In the extracted app, verify brief warnings stay visible while full guidance begins collapsed. Expand maintenance details, open a related glossary term, return and confirm only one dialog is open and focus is restored. After finishing the existing tour, cancel Start fresh and verify data/progress unchanged; confirm it, reload to the chooser without Resume/Review, and verify real-workspace preservation. Keep the existing dropdown reset and file-import recovery journey intact. Deployed iPhone acceptance remains separate.
+
+### Team Sync help
+
+In the extracted real app, open the Team Sync question mark and expand More details without connecting. Keep the no-network assertion. Source/production checks also cover glossary return, setup opening, phone/landscape bounds and hiding the complete pair in demo. The new help needs a separate deployed iPhone check; R2 has scoped user-reported 8/8 iPhone 17 Pro Max acceptance. No live sync, new release tag or publication is included.

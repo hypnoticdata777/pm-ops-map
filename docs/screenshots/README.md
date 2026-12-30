@@ -1,6 +1,8 @@
 # Screenshot provenance
 
-- `26-brief-help.png`, `27-help-details.png`, `28-glossary-return.png` and `29-start-fresh.png`: 3C-R2 on `feat/help-brevity-demo-reset`, based on master `965bdfc`, captured at 390 × 844 in Chromium. Show the brief help, retained detail, contextual glossary return and Resume/Start fresh chooser. Desktop and short-landscape checks are separate automated evidence; no physical iPhone pass is recorded for R2.
+- `30-team-sync-help.png` and `31-team-sync-controls.png`: remaining 3C on `feat/team-sync-help`, based on master `ec6e4ce`, captured at 390 × 844 in Chromium. Show brief Team Sync guidance and its separate toolbar control. Desktop and 844 × 320 landscape captures were inspected separately. This new help has no physical iPhone result yet.
+
+- `26-brief-help.png`, `27-help-details.png`, `28-glossary-return.png` and `29-start-fresh.png`: 3C-R2 on `feat/help-brevity-demo-reset`, based on master `965bdfc`, captured at 390 × 844 in Chromium. Show the brief help, retained detail, contextual glossary return and Resume/Start fresh chooser. Desktop and short-landscape checks are separate automated evidence; the operator subsequently reported all eight focused R2 checks passed on a live iPhone 17 Pro Max, separately from these Chromium captures.
 
 - `24-clipboard-help.png` and `25-clipboard-controls.png`: partial 3C Copy/Paste State help on `feat/clipboard-control-help`, based on master `b2f096e`, captured at 390 × 844 in Chromium. Show Paste State guidance and both clipboard question marks. The user-reported R1 iPhone sign-off is separate; no native clipboard, cross-device transfer or physical iPhone result is claimed for this new help.
 

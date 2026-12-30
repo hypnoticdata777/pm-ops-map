@@ -1,6 +1,6 @@
 # 3C-R2: Shorter help and clearer demo reset
 
-Status: implementation on `feat/help-brevity-demo-reset`; review/merge, final gate evidence and a focused deployed iPhone check are pending. This is one bounded refinement inside unfinished 3C, not a new main phase. 3C-R1 remains closed on its scoped user-reported iPhone sign-off. Clipboard help merged in PR #120.
+Status: merged in PR #121; closed on the operator’s scoped report that all eight live iPhone 17 Pro Max checks passed. No OS version or exact deployed commit was supplied. Remaining 3C and combined 3D are still open.
 
 ## Reason and boundary
 
@@ -30,7 +30,7 @@ Cancel preserves all data and checkpoints. Confirm removes demo edits, selected/
 
 Coverage includes short visible warnings, retained details, keyboard reachability, no business/clipboard/storage action from help, all glossary return paths, standalone glossary behavior, redrawn opener focus, no stacked dialogs, reset cancellation, confirmed reset/resume clearing, real/demo isolation and existing maintenance/exports/imports. The extracted package checks glossary navigation and reset after a completed tour. Phone/desktop and short-landscape evidence are separate from physical iPhone results.
 
-Final repository gates, mutation-check evidence and clean-artifact provenance belong in the implementation PR. After review/merge/deployment, ask the operator to check brief help → More details → glossary → back, then cancel/confirm Start fresh on iPhone. Do not mark this device check passed from Chromium emulation.
+Final repository gates, mutation-check evidence and clean-artifact provenance belong in the implementation PR. The operator subsequently passed these focused live iPhone checks; acceptance is user-reported, separate from Chromium emulation.
 
 ## Return route
 
@@ -44,4 +44,4 @@ Progressive disclosure adds a tap for detail but makes the first screen easier t
 
 Baseline master `965bdfc`; branch `feat/help-brevity-demo-reset`. Content/UI/reset implementation and focused checks are complete. All 747 app unit tests passed, including the existing real/demo reset guards. Additional checks cover all 13 concise entries and valid term IDs, safe text rendering in the new fields, glossary Back/Close/Escape/backdrop return after a redraw, standalone glossary behavior, and chooser reset cancel/confirm. Mutation checks reject retained stale expansion, a missing glossary return and an unwired reset adapter. Final source/production/offline gate counts and clean-artifact provenance belong in the PR.
 
-Open items: review/merge/deploy, then a focused iPhone check of brief help → More details → glossary → back, and cancel/confirm Start fresh. Resume remains the default. Keep R2 open until its scoped device result is recorded, then continue the remaining 3C help.
+Acceptance: the operator reported all eight live iPhone 17 Pro Max checks passed: concise help, More details, glossary lookup, return retaining expanded help, close without advancing, saved Resume, cancelled reset and confirmed demo-only reset/phone usability. Resume remains default. R2 is closed; remaining 3C help continues with Team Sync, then combined 3D. This is not a sync connection, all-browser or full recovery sign-off.

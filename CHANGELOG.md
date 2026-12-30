@@ -2,13 +2,15 @@
 
 ## [Unreleased]
 
-- 3C-R2: shortened all 13 help first layers while retaining detailed explanations/examples behind More details. Related terms use the existing glossary with a return-to-help path, keyboard/focus handling and one dialog at a time. Added confirmed Start fresh to the demo chooser using the existing demo-only reset; session saving remains default. Deployed iPhone validation is pending.
+- Added read-only Team Sync toolbar help with short sharing/privacy warnings, retained details and existing glossary links. Demo hides the whole pair; sync behavior is unchanged. Recorded the scoped 8/8 live iPhone 17 Pro Max acceptance for merged 3C-R2; new Team Sync help still needs its own device check.
+
+- 3C-R2: shortened all 13 help first layers while retaining detailed explanations/examples behind More details. Related terms use the existing glossary with a return-to-help path, keyboard/focus handling and one dialog at a time. Added confirmed Start fresh to the demo chooser using the existing demo-only reset; session saving remains default. Scoped user-reported 8/8 live iPhone 17 Pro Max validation passed for 3C-R2.
 
 - Added read-only purpose/examples help beside Copy State and Paste State, covering complete JSON scope, clipboard privacy/availability and import review/replacement limits. Clipboard actions are unchanged. Recorded the user-reported R1 iPhone sign-off and deferred work-order date/view ideas.
 
 - Added read-only help beside Markdown/HTML handbook downloads and Print Handbook, with examples, draft-review/privacy limits and JSON recovery guidance. Shared help and handbook actions are unchanged.
 
-- 3C-R1: separated the maintenance demo goal into a shaded header with read-only purpose/examples help. Work-order cards now label High/Medium/Low priority beside the color, including completed cards in both real/demo modes. Priority data, tour conditions and imports are unchanged. Focused deployed iPhone validation remains pending before closing this refinement.
+- 3C-R1: separated the maintenance demo goal into a shaded header with read-only purpose/examples help. Work-order cards now label High/Medium/Low priority beside the color, including completed cards in both real/demo modes. Priority data, tour conditions and imports are unchanged. The subsequent scoped user iPhone report closed 3C-R1.
 
 - Added read-only help beside all five CSV exports, with purposes, two examples, full-category scope and spreadsheet-versus-JSON recovery guidance. Sensitive export notes explain unencrypted copies and conditional confirmation. Export processing and shared help behavior are unchanged; 3C remains partial.
 

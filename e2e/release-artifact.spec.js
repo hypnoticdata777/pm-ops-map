@@ -37,7 +37,14 @@ test('company setup and guide progress survive a reload from the extracted file'
   await expect(page.locator('#operation-setup')).toContainText('1 of 7 steps complete');
 });
 test('glossary opens and finds aliases without a server',async({page})=>{
-  await start(page);await page.locator('#glossary-open').click();
+  await start(page);
+  await page.locator('#team-sync-help').click();
+  await expect(page.locator('#control-help-warning')).toContainText('saved unencrypted');
+  await page.locator('#control-help-details summary').click();
+  await expect(page.locator('#control-help-description')).toContainText('automatically');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#team-sync-help')).toBeFocused();
+  await page.locator('#glossary-open').click();
   await page.fill('#glossary-search','tenant');
   await expect(page.locator('#glossary-term-resident p')).toBeVisible();
   await page.keyboard.press('Escape');await expect(page.locator('#glossary-open')).toBeFocused();
@@ -125,6 +132,8 @@ test('the extracted demo opens its chooser and supports exploration without chan
   await start(page);
   const before=await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)));
   await page.goto(`${entry()}?demo=1`);
+  await expect(page.locator('#sync-controls')).toBeHidden();
+  await expect(page.locator('#team-sync-help')).toBeHidden();
   await expect(page.locator('#demo-details')).not.toHaveAttribute('open');
   expect((await page.locator('#demo-banner').boundingBox()).height).toBeLessThanOrEqual(60);
   await expect(page.getByRole('heading',{name:'What would you like to try?'})).toBeVisible();

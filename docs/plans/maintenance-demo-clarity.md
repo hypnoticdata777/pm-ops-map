@@ -66,7 +66,7 @@ The separate goal header and text priority badge take additional screen space. K
 
 Branch: `feat/maintenance-demo-clarity`, based on master `7359b59` and planning commit `93cff73`. The goal/help and priority-label changes are implemented. Automated coverage includes both a read-only help check after a tour redraw and real records retaining priority through all stages/reload. Safety mutations are rejected. Only 26 workOrdersView HTML hashes changed in the characterization baseline; model/persistence expectations are unchanged. Phone/desktop screenshots are recorded in docs/screenshots/README.md. The implementation PR carries final gate counts and clean-artifact provenance.
 
-PR #118 is merged and its focused user-reported iPhone check closes 3C-R1. Handbook help merged in #119. Copy/Paste State help is the current partial 3C slice; remaining help, combined 3D validation and phase 4 remain pending. Future date-chip and board-view ideas are tracked separately in work-order-usability-backlog.md.
+PR #118 is merged and its focused user-reported iPhone check closes 3C-R1. Handbook help merged in #119. Copy/Paste State help merged in #120. R2 merged in #121 and is closed on scoped user-reported 8/8 live iPhone 17 Pro Max checks. Team Sync help is the current partial 3C slice; remaining help, combined 3D validation and phase 4 remain pending. Future date-chip and board-view ideas are tracked separately in work-order-usability-backlog.md.
 
 ## Latest iPhone sign-off
 

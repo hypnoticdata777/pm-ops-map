@@ -160,3 +160,24 @@ test('R2: glossary returns to expanded help on every close path without stacked 
  expect(await page.evaluate(()=>window.__maxDialogs)).toBe(1);expect(await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)))).toEqual(before);
  await page.getByRole('button',{name:'Terms & Help',exact:true}).click();await expect(glossary.getByRole('button',{name:'Back to help',exact:true})).toBeHidden();await page.keyboard.press('Escape');await expect(help).not.toBeVisible();
 });
+test('Team Sync help: phone glossary round trip is read-only and setup still opens',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await real(page);
+ let requests=0,confirmations=0;page.on('request',r=>{if(r.url().includes('/api/'))requests++;});page.on('dialog',d=>{confirmations++;d.dismiss();});
+ const before=await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)));
+ const trigger=page.getByRole('button',{name:'Help with Team Sync',exact:true});await trigger.click();
+ await expect(dialog(page).locator('#control-help-warning')).toBeVisible();await expect(dialog(page)).toContainText('saved unencrypted');
+ await expect(page.locator('#sync-modal')).not.toHaveClass(/visible/);
+ await dialog(page).locator('summary').click();await expect(dialog(page).locator('#control-help-description')).toContainText('automatically');
+ await expect(dialog(page).locator('#control-help-note')).toContainText('does not delete the server copy');
+ await dialog(page).getByRole('button',{name:'Team Sync',exact:true}).click();await expect(page.locator('#glossary-dialog')).toBeVisible();
+ await page.getByRole('button',{name:'Back to help',exact:true}).click();await expect(dialog(page).locator('#control-help-details')).toHaveAttribute('open');
+ await page.setViewportSize({width:844,height:320});const bounds=await dialog(page).boundingBox();expect(bounds.y).toBeGreaterThanOrEqual(0);expect(bounds.y+bounds.height).toBeLessThanOrEqual(320);
+ await page.keyboard.press('Escape');await expect(trigger).toBeFocused();expect(requests).toBe(0);expect(confirmations).toBe(0);
+ expect(await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)))).toEqual(before);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await page.locator('#sync-status-pill').click();await expect(page.locator('#sync-modal')).toHaveClass(/visible/);
+});
+test('Team Sync and its help are both hidden in the fictional demo',async({page})=>{
+ await page.goto('index.html?demo=1');await page.getByRole('button',{name:'Explore freely',exact:true}).click();
+ await expect(page.locator('#sync-controls')).toBeHidden();await expect(page.locator('#team-sync-help')).toBeHidden();await expect(page.locator('#sync-status-pill')).toBeHidden();
+});

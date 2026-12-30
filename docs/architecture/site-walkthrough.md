@@ -212,3 +212,7 @@ Tap All, Open, Unassigned or Completed to narrow the four-column board. Button c
 ### Short help and fresh demo (3C-R2)
 
 Question marks begin with a short purpose, Try action and visible warning. More details retains the full explanation/examples. Related terms open the existing glossary one dialog at a time; all glossary exits return to that help before its own Close restores the question mark. The demo chooser groups Resume/Review, Start fresh and Explore freely. Start fresh uses the existing confirmed demo-only reset; canceled resets preserve the session and confirmed resets clear demo edits/progress while retaining real-workspace data.
+
+## Team Sync toolbar help
+
+`index.html` pairs the unchanged `#sync-status-pill` with `#team-sync-help` inside `#sync-controls`. The `team-sync` entry in `controlHelpData.js` uses the existing read-only brief/detail dialog and approved `team-sync`/`workspace` glossary terms. `demo.js` hides the entire pair, with an explicit hidden-state CSS rule. Status updates replace only the existing button contents; the help remains a sibling. No sync protocol, storage, connection settings or glossary definitions change. Opening help does not connect; an already connected workspace may continue its normal background polling.
